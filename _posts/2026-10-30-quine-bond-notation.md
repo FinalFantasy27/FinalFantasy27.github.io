@@ -32,6 +32,8 @@ Quine 在《_数理逻辑_》（_Mathematical Logic_, 1940）中介绍过这种�
 
 <img src="{{ '/assets/img/blog/quine-kaomoji.png' | relative_url }}" alt="用 Quine 连线记法制作的表情" style="display:block;width:min(100%, 277px);height:auto;margin:1rem auto;">
 
+<img src="{{ '/assets/img/blog/quine-kaomoji-two.png' | relative_url }}" alt="另一种用 Quine 连线记法制作的表情" style="display:block;width:min(100%, 277px);height:auto;margin:1rem auto;">
+
 <hr style="margin:3rem 0; border:0; border-top:1px solid #d8d8d8;">
 
 In first-order formulas, variable letters are often repeated to indicate which argument positions are bound by the same quantifier. For example, in `∃x (P(x) ∧ R(x,y))`, both occurrences of `x` are bound by `∃x`, while `y` is free.
@@ -59,3 +61,5 @@ Here is a more complex formula. The page also offers a color mode:
 One could also make emoticons or kaomoji out of Quine's bond notation on the website. Everyone could give it a try—we can see who comes up with the funniest ones!
 
 <img src="{{ '/assets/img/blog/quine-kaomoji.png' | relative_url }}" alt="An emoticon made with Quine’s bond notation" style="display:block;width:min(100%, 277px);height:auto;margin:1rem auto;">
+
+<img src="{{ '/assets/img/blog/quine-kaomoji-two.png' | relative_url }}" alt="Another emoticon made with Quine’s bond notation" style="display:block;width:min(100%, 277px);height:auto;margin:1rem auto;">
