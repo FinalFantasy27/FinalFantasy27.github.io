@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f1eff1">
-<meta name="description" content="性癖・フェチをテーマにした全40問。あなたの感覚で3択から選び、記入したシートを画像で保存できます。">
-<title>これって変態？判定シート｜性癖・フェチ編</title>
+<meta name="description" content="S編・M編それぞれ40問の性癖判定シート。3択で答えて、スイッチ編では両方の好みを比べられます。">
+<title>これって変態？性癖判定シート</title>
 <style>
 :root{--paper:#f0eef0;--white:#fffcfe;--mint:#a3ffda;--hot:#ff29ac;--accent:#ac006c;--ink:#32142d;--muted:#685160;--line:#dccdd9;--body:"Hiragino Sans","Yu Gothic","Meiryo",system-ui,sans-serif}
 *{box-sizing:border-box} [hidden]{display:none!important} html{scroll-behavior:smooth} body{margin:0;background:var(--paper);color:var(--ink);font:500 1rem/1.65 var(--body)} button,a{-webkit-tap-highlight-color:transparent} button{color:inherit;font:inherit;cursor:pointer} a{color:var(--accent);text-underline-offset:.2em} button:focus-visible,a:focus-visible,input:focus-visible+span{outline:3px solid var(--accent);outline-offset:3px} button:disabled{opacity:.48;cursor:default} button,a,input{touch-action:manipulation}
@@ -25,6 +25,10 @@ dialog{background:var(--white);border:2px solid var(--accent);border-radius:9px;
 @media(max-width:640px){.shell{padding-inline:12px}.mast{height:56px}.hero{padding:22px 16px 18px}.hero::after{width:280px;height:280px;right:-130px;top:-140px}.hero-art{right:7%;top:23px;gap:4px}.hero-art i{width:25px;height:25px;font-size:18px;box-shadow:2px 2px var(--ink)}.intro{font-size:.9rem}.context{font-size:.8rem}.workspace{display:flex;flex-direction:column;gap:12px;margin-top:13px}.progressbox{display:contents}.progressbox .panel,.sheet{width:100%}.progressbox .panel:last-child{order:2}.sheet{order:1}.progressbox .panel:first-child{padding:10px 12px}.progress-top output{font-size:1.2rem}progress{margin:8px 0}.totals{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 9px}.totals div{gap:4px;font-size:.76rem}.totals div:last-child{margin:0;padding:0;border:0}.totals dt b{margin-right:.15em}.saved{font-size:.75rem;margin-top:5px}.sheet-top{padding-top:13px}.sheet h2{font-size:1.16rem}.legend{font-size:.79rem;gap:3px 10px}.questions{padding-inline:10px}.table-head,.row{grid-template-columns:minmax(0,1fr) repeat(3,44px);gap:0}.prompt{gap:5px;font-size:.91rem}.number{font-size:1rem;min-width:21px}.row{min-height:59px}.credits{grid-template-columns:1fr}.actions{grid-template-columns:1fr 1fr}.ex{margin-inline:12px}}
 .mobile-export{display:none}
 @media(max-width:640px){.mobile-export{display:inline-block;margin-top:3px;font-size:.78rem;font-weight:800}}
+.editions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0 0}.editions button{min-height:51px;border:1px solid var(--line);border-radius:5px;background:var(--white);font-size:.91rem;font-weight:900;line-height:1.35;padding:6px}.editions button:hover{border-color:var(--accent)}.editions button[aria-pressed=true]{background:var(--mint);border-color:#5eaa90;box-shadow:0 2px 0 #5eaa90;color:var(--ink)}.editions small{font-size:.83em;font-weight:750}.editions b{color:var(--accent)}
+.chapter{margin:12px 0 0;font-size:.98rem;font-weight:900;color:var(--accent)}.paired .scene:not(:last-child){border-bottom:2px solid #ea83c5}.paired .scene .row:last-child{border-bottom:0}.paired .row{min-height:59px}.paired.single .row{padding-block:15px}.row-side{display:block;width:max-content;margin-bottom:2px;padding:1px 6px;border:1px solid #aeccbf;border-radius:3px;color:var(--ink);background:var(--mint);font-size:.77rem;font-weight:900}.row-side.side-1{background:#fce1f2;border-color:#efbadb}.ex .extra-list{display:grid;gap:12px}.paired .extra-list{grid-template-columns:repeat(2,minmax(0,1fr))}.extra-list>div{min-width:0}
+.compare h3{margin:0 0 6px;font-size:.85rem}.compare .totals{display:grid;gap:5px}.compare .totals div:last-child{margin:3px 0 0;padding-top:6px;border-top:1px solid var(--line);color:var(--ink)}.match-jumps{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}.match-jumps:empty{display:none}.match-jumps button{min-width:34px;min-height:34px;padding:2px 4px;border:1px solid #e9bdd7;border-radius:4px;background:#fff1f9;color:var(--accent);font:800 .85rem/1 Arial}
+@media(max-width:640px){.editions{gap:5px;margin-top:12px}.editions small{display:block}.workspace{margin-top:13px}.paired .extra-list{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -35,16 +39,26 @@ dialog{background:var(--white);border:2px solid var(--accent);border-radius:9px;
 <section class="hero" id="top" aria-labelledby="title">
 <div class="hero-art" aria-hidden="true"><i>×</i><i>✓</i><i></i><i>×</i></div>
 <p class="edition">性癖・フェチ編</p>
-<h1 id="title">これって変態？<span>判定シート</span></h1>
-<p class="intro">全40問。あなたなら、どのマスにチェックする？</p>
-<p class="context">大人向けの架空のシチュエーションです。実際の行為は、成人同士の同意が前提です。答えに正解はありません。答えにくい項目は飛ばせます。</p>
+<h1 id="title">これって変態？<span>性癖判定シート</span></h1>
+<p class="intro">S編・M編 各40問。あなたなら、どのマスにチェックする？</p>
+<p class="context">架空のシチュエーションを楽しむためのシートです。心理診断ではありません。実際の行為では、成人の参加者全員が自分の意思で同意し、いつでも中止できることが前提です。無関係な第三者は巻き込みません。答えにくい項目は飛ばせます。</p>
 </section>
+<div class="editions" role="group" aria-label="どの編で答えるか">
+  <button type="button" data-edition="s" aria-pressed="true"><b>♠</b> S編 <small>— したい側</small></button>
+  <button type="button" data-edition="m" aria-pressed="false"><b>♡</b> M編 <small>— されたい側</small></button>
+  <button type="button" data-edition="both" aria-pressed="false">両方 <small>— スイッチ編</small></button>
+</div>
 <main class="workspace">
 <aside class="progressbox" aria-label="回答状況と画像">
   <section class="panel" aria-labelledby="progress-title">
     <div class="progress-top"><h2 id="progress-title">回答の進み具合</h2><output id="count" aria-live="polite">0 <span>/ 40</span></output></div>
     <progress id="progress" aria-labelledby="progress-title" max="40" value="0"></progress>
-    <dl class="totals" id="totals"><div><dt><b>①</b>変態</dt><dd>0</dd></div><div><dt><b>②</b>ちょっと変態</dt><dd>0</dd></div><div><dt><b>③</b>全然普通</dt><dd>0</dd></div><div><dt>未回答</dt><dd>40</dd></div></dl>
+    <dl class="totals" id="totals"><div><dt><b>①</b>理解不能</dt><dd>0</dd></div><div><dt><b>②</b>理解はできる</dt><dd>0</dd></div><div><dt><b>③</b>むしろ性癖</dt><dd>0</dd></div><div><dt>未回答</dt><dd>40</dd></div></dl>
+    <section class="compare" id="comparison" aria-labelledby="comparison-title" hidden>
+      <h3 id="comparison-title">③ むしろ性癖の比較</h3>
+      <dl class="totals"><div><dt>♠ S編</dt><dd id="stats-s"></dd></div><div><dt>♡ M編</dt><dd id="stats-m"></dd></div><div><dt>同じ番号で両方③</dt><dd id="stats-match"></dd></div></dl>
+      <div class="match-jumps" id="match-jumps" role="group" aria-label="両方で③を選んだ質問"></div>
+    </section>
     <p class="saved" id="saved">回答はこのブラウザに保存されます。</p>
     <a class="mobile-export" href="#export-title">画像の保存・共有へ</a>
   </section>
@@ -61,16 +75,17 @@ dialog{background:var(--white);border:2px solid var(--accent);border-radius:9px;
 </aside>
 <section class="sheet" id="sheet" aria-labelledby="sheet-title">
   <div class="sheet-top">
-    <div class="sheet-topline"><h2 id="sheet-title" tabindex="-1">判定シート</h2><div class="mode" role="group" aria-label="表示形式"><button id="table-mode" aria-pressed="true">一覧</button><button id="single-mode" aria-pressed="false">1問ずつ</button></div></div>
+    <div class="sheet-topline"><h2 id="sheet-title" tabindex="-1">♠ S編 — したい側</h2><div class="mode" role="group" aria-label="表示形式"><button id="table-mode" aria-pressed="true">一覧</button><button id="single-mode" aria-pressed="false">1問ずつ</button></div></div>
     <nav class="pages" aria-label="シートのページ">
       <button data-page="0" aria-current="page">1 / 3 <small>01–13</small></button>
       <button data-page="1">2 / 3 <small>14–28</small></button>
       <button data-page="2">3 / 3 <small>29–40</small></button>
     </nav>
+    <h3 class="chapter" id="chapter">これくらい普通だよね？</h3>
   </div>
-  <p class="legend"><span>① 変態</span><span>② ちょっと変態</span><span>③ 全然普通</span></p>
+  <p class="legend"><span>① 理解不能</span><span>② 理解はできる</span><span>③ むしろ性癖</span></p>
   <div class="questions" id="questions"></div>
-  <details class="ex" id="ex" hidden><summary>EX　追加質問（自由回答）</summary><ol id="extra-list"></ol></details>
+  <details class="ex" id="ex" hidden><summary>EX. 性癖暴露タイム（自由回答）</summary><div class="extra-list" id="extra-list"></div></details>
   <nav class="pager" aria-label="前後の移動"><button id="prev">前のページ</button><span id="range"></span><button id="next">次のページ</button></nav>
 </section>
 </main>
@@ -86,126 +101,187 @@ dialog{background:var(--white);border:2px solid var(--accent);border-radius:9px;
 </div>
 </footer>
 </div>
-<dialog id="reset-dialog" aria-labelledby="reset-title"><form method="dialog"><h2 id="reset-title">回答をリセットしますか？</h2><p>このブラウザに保存された回答をすべて消去します。</p><div class="dialog-actions"><button value="cancel" autofocus>キャンセル</button><button class="primary" value="reset">リセット</button></div></form></dialog>
+<dialog id="reset-dialog" aria-labelledby="reset-title"><form method="dialog"><h2 id="reset-title">回答をリセットしますか？</h2><p id="reset-description"></p><div class="dialog-actions"><button value="cancel" autofocus>キャンセル</button><button class="primary" value="reset">リセット</button></div></form></dialog>
 <p id="toast" role="status"></p>
 <noscript><p>回答や画像の保存にはJavaScriptが必要です。</p></noscript>
 <script>
 const questions = [
-  "好きな人の低い声にドキッとする",
-  "ささやき声のASMRを何度も聴く",
-  "眼鏡を外す瞬間にときめく",
-  "手や指の形に惹かれる",
-  "腕まくりしたときに見える前腕が好き",
-  "うなじが見える髪型に弱い",
-  "寝起きの少しかすれた声が好き",
-  "好きな人の笑い声を聞くだけでときめく",
-  "靴音だけで相手の姿を想像してしまう",
-  "スーツ姿のネクタイを緩める仕草が好き",
-  "手袋を外す仕草に見とれる",
-  "好きな人の香水を思い出してドキッとする",
-  "普段とのギャップだけで急に相手が気になる",
-  "恋人に借りた服の匂いをかいで落ち着く",
-  "恋人に呼ばれたいあだ名をこっそり考える",
-  "恋人に好きな服やアクセサリーを着けてほしいと思う",
-  "お互いに選んだ衣装でコスプレを楽しむ",
-  "恋人に耳元で名前をささやいてもらう",
-  "相手にちょっと意地悪なセリフを言ってもらう",
-  "恋人にじっと見つめられるだけで照れる",
-  "普段は丁寧な相手に二人きりのときだけタメ口で話してほしい",
-  "お互いがいいなら、二人だけの甘いセリフを録音する",
-  "恋人に一日だけ自分の呼び方を変えてもらう",
-  "二人で初対面のふりをしてデートする",
-  "フィクションの壁ドンにときめく",
-  "恋人と主人と執事の役になりきって会話する",
-  "合意の上で、目隠しをして声だけで相手を当てる",
-  "お互いが望むなら、恋人とおそろいのチョーカーを着ける",
-  "現実では興味がなくても、創作では強気な相手に惹かれる",
-  "同意のあるロールプレイで、普段とは逆の立場を演じたい",
-  "自分の好きなシチュエーションを台本にしてみる",
-  "成人キャラクターとの恋愛を想像して楽しむ",
-  "現実では着ない衣装を、空想の中で身につける",
-  "人外の成人キャラクターにときめく",
-  "フィクションでは悪役の物腰に惹かれる",
-  "恋人と、お互いのフェチをクイズにする",
-  "恋人と二人だけの設定を考えて、その役で会話する",
-  "実際にしたいかどうかとは別に、好きなシチュエーションを語る",
-  "空想の中だけで楽しんでいる性癖がある",
-  "相手と好みが違っても、互いの性癖を知るのが楽しい"
+  ["好きな人の声にドキドキする", "好きな人の声にドキドキする"],
+  ["手や指に色気を感じる", "手や指に色気を感じる"],
+  ["鎖骨やうなじに興奮する", "鎖骨やうなじに興奮する"],
+  ["脚や太ももに目がいく", "脚や太ももに目がいく"],
+  ["スーツや制服姿に弱い", "スーツや制服姿に弱い"],
+  ["好きな人の匂いを嗅ぐのが好き", "好きな人に匂いを嗅がれたい"],
+  ["好きな人の汗や体臭が好き", "自分の汗や体臭まで好かれたい"],
+  ["恋人を自分好みに着飾らせたい", "恋人に服装を選んでもらいたい"],
+  ["好きな人に意地悪したくなる", "好きな人に意地悪されたい"],
+  ["好きな人に噛みつきたくなる", "好きな人に噛まれたい"],
+  ["恋人の嫉妬する姿が好き", "恋人に嫉妬されるのが好き"],
+  ["恋人の隠れた性癖を見抜きたい", "恋人に性癖を見透かされたい"],
+  ["恋人の恥ずかしがる顔が好き", "恋人に恥ずかしがる顔を見られたい"],
+  ["足の裏や脇に魅力を感じる", "足の裏や脇に魅力を感じる"],
+  ["恋人に女装・男装をさせたい", "恋人に女装・男装をさせられたい"],
+  ["恋人に奉仕されたい", "恋人に奉仕することに喜びを感じる"],
+  ["普段は強気な人が服従する姿に興奮する", "普段は優しい恋人に支配されたい"],
+  ["恋人にお仕置きをしたい", "恋人にお仕置きされたい"],
+  ["恋人を言葉責めしたい", "恋人に言葉責めされたい"],
+  ["恋人に恥ずかしいあだ名をつけたい", "恋人に恥ずかしいあだ名で呼ばれたい"],
+  ["使用済みの下着に魅力を感じる", "使用済みの下着に魅力を感じる"],
+  ["恋人の身体に自分だけの痕を残したい", "恋人に自分だけの痕をつけられたい"],
+  ["恋人に目隠しをしてみたい", "恋人に目隠しをされたい"],
+  ["恋人を焦らして反応を楽しみたい", "恋人に焦らされたり、お預けされたりしたい"],
+  ["恋人に恥ずかしい命令をしたい", "恋人に恥ずかしい命令をされたい"],
+  ["恋人に首輪をつけたい", "恋人に首輪をつけられたい"],
+  ["恋人にご褒美をねだられたい", "恋人からご褒美をもらうために頑張りたい"],
+  ["恋人に恥ずかしい格好をさせたい", "恋人の前で露出してみたい"],
+  ["恋人に「ご主人様」と呼ばれたい", "恋人を「ご主人様」と呼びたい"],
+  ["恋人をペットとして可愛がりたい", "恋人にペットとして可愛がられたい"],
+  ["恋人を人形のように着飾らせたい", "恋人に人形のように扱われたい"],
+  ["恋人に懇願されるシチュエーションが好き", "恋人に許可を求めるシチュエーションが好き"],
+  ["恋人と放置プレイをしてみたい", "恋人との放置プレイに興味がある"],
+  ["恋人との拘束ロールプレイに興味がある", "拘束されるロールプレイに興味がある"],
+  ["恋人と調教ごっこをしてみたい", "恋人に調教される設定が好き"],
+  ["恋人との貞操管理プレイに興味がある", "恋人に貞操管理されることに興味がある"],
+  ["ケージを使ったペットプレイに興味がある", "ケージの中でペットとして過ごしてみたい"],
+  ["恋人と首輪・リードを使った散歩プレイをしたい", "首輪とリードをつけて散歩させられたい"],
+  ["合意した第三者の前で恋人と羞恥プレイをしたい", "合意した第三者に見られる羞恥プレイが好き"],
+  ["日常生活でも恋人の主人でありたい", "日常生活でも恋人に服従する関係でいたい"]
 ];
 const extras = [
-  "自分は変態だと思いますか？",
-  "自分はSとM、どちらだと思いますか？",
-  "恋人に自分の性癖を全部知られても平気ですか？",
-  "理解はできないけど許容できる性癖はありますか？",
-  "逆に、絶対に理解できない性癖はありますか？",
-  "好きな人が相手なら判定は変わりますか？",
-  "妄想するだけの場合と、実際にする場合では判定は変わりますか？",
-  "相手が自分より変態だったら嬉しいですか？"
+  ["恋人に一番してみたいことは？", "恋人に一番されてみたいことは？"],
+  ["どんな反応をされると嬉しい？", "どんな扱いをされると嬉しい？"],
+  ["理想のMはどんな人？", "理想のSはどんな人？"],
+  ["自分がMになることもある？", "自分がSになることもある？"],
+  ["③の中で経験したことがあるものは？", "③の中で経験したことがあるものは？"],
+  ["ここに載っていない性癖は？", "ここに載っていない性癖は？"],
+  ["一番バレたくなかった性癖は？", "一番バレたくなかった性癖は？"]
 ];
-const labels = ["① 変態", "② ちょっと変態", "③ 全然普通"];
+
+const labels = ["① 理解不能", "② 理解はできる", "③ むしろ性癖"];
+const sideNames = ["♠ S編 — したい側", "♡ M編 — されたい側"];
+const chapterTitles = ["これくらい普通だよね？", "あれ、もしかして変態？", "ここからが本番…♡"];
 const groups = [[0, 13], [13, 28], [28, 40]];
-const storageKey = "korette-hentai-sheet-answers-v1";
+const storageKey = "korette-hentai-sheet-sm-answers-v1";
 const empty = () => Array(questions.length).fill(0);
 const pad = number => String(number).padStart(2, "0");
 const element = id => document.getElementById(id);
-let answers = empty();
+const activeSides = () => edition === "both" ? [0, 1] : [edition === "m" ? 1 : 0];
+const answers = [empty(), empty()];
+let edition = "s";
 let page = 0;
 let question = 0;
 let single = false;
 let toastTimer;
 try {
   const previous = JSON.parse(localStorage.getItem(storageKey));
-  if (Array.isArray(previous)) answers = answers.map((_, i) => [1, 2, 3].includes(previous[i]) ? previous[i] : 0);
+  if (previous) {
+    if (["s", "m", "both"].includes(previous.edition)) edition = previous.edition;
+    answers.forEach((_, side) => {
+      const saved = previous.answers?.[side];
+      if (Array.isArray(saved)) answers[side] = empty().map((_, i) => [1, 2, 3].includes(saved[i]) ? saved[i] : 0);
+    });
+  }
 } catch {
   element("saved").textContent = "このブラウザでは回答を保存できません。";
 }
 
 function saveAnswers() {
   try {
-    localStorage.setItem(storageKey, JSON.stringify(answers));
+    localStorage.setItem(storageKey, JSON.stringify({edition, answers}));
   } catch {
     element("saved").textContent = "このブラウザでは回答を保存できません。";
   }
 }
 
 function updateProgress() {
-  const counts = [0, 0, 0, 0];
-  for (const answer of answers) counts[answer]++;
-  const answered = questions.length - counts[0];
+  const sides = activeSides();
+  const counts = answers.map(values => {
+    const countsByChoice = [0, 0, 0, 0];
+    for (const answer of values) countsByChoice[answer]++;
+    return countsByChoice;
+  });
+  const max = questions.length * sides.length;
+  const answered = max - sides.reduce((total, side) => total + counts[side][0], 0);
   element("count").firstChild.data = answered + " ";
+  element("count").lastElementChild.textContent = "/ " + max;
+  element("progress").max = max;
   element("progress").value = answered;
+  const comparison = edition === "both";
+  element("totals").hidden = comparison;
+  element("comparison").hidden = !comparison;
   element("totals").querySelectorAll("dd").forEach((cell, i) => {
-    cell.textContent = counts[(i + 1) % 4];
+    cell.textContent = counts[sides[0]][(i + 1) % 4];
   });
   element("reset").disabled = !answered;
+  if (!comparison) return;
+
+  const [s, m] = counts;
+  element("stats-s").textContent = s[3] + " 件・" + (questions.length - s[0]) + " / 40 回答";
+  element("stats-m").textContent = m[3] + " 件・" + (questions.length - m[0]) + " / 40 回答";
+  const matches = questions.flatMap((_, i) => answers[0][i] === 3 && answers[1][i] === 3 ? [i] : []);
+  element("stats-match").textContent = matches.length + " 問";
+  element("match-jumps").replaceChildren(...matches.map(i => {
+    const show = document.createElement("button");
+    show.type = "button";
+    show.textContent = pad(i + 1);
+    show.setAttribute("aria-label", "質問 " + pad(i + 1) + " を表示");
+    show.onclick = () => {
+      single = true;
+      showQuestion(i);
+      focusSheet();
+    };
+    return show;
+  }));
 }
 
-function row(i) {
-  const prompt = '<div class="prompt" id="q-' + i + '"><span class="number">' +
-    pad(i + 1) + '</span><span>' + questions[i] + '</span></div>';
+function row(i, side) {
+  const id = "q-" + side + "-" + i;
+  const sideLabel = edition === "both"
+    ? '<span class="row-side side-' + side + '">' + (side === 0 ? "♠ S編" : "♡ M編") + '</span>'
+    : "";
+  const prompt = '<div class="prompt" id="' + id + '" tabindex="-1"><span class="number">' +
+    pad(i + 1) + '</span><span>' + sideLabel + questions[i][side] + '</span></div>';
   const choices = labels.map((label, j) =>
-    '<label class="answer" title="' + label + '"><input type="radio" name="answer-' + i +
-    '" data-question="' + i + '" value="' + (j + 1) + '" aria-label="' + label + '"' +
-    (answers[i] === j + 1 ? ' checked' : '') +
+    '<label class="answer" title="' + label + '"><input type="radio" name="answer-' + side + '-' + i +
+    '" data-side="' + side + '" data-question="' + i + '" value="' + (j + 1) + '" aria-label="' + label + '"' +
+    (answers[side][i] === j + 1 ? ' checked' : '') +
     '><span class="box" aria-hidden="true">✓</span><span class="answer-name" aria-hidden="true">' + label + '</span></label>'
   ).join("");
-  return '<div class="row" role="group" aria-labelledby="q-' + i + '">' + prompt + choices + '</div>';
+  return '<div class="row side-row-' + side + '" role="group" aria-labelledby="' + id + '">' + prompt + choices + '</div>';
 }
 
 function render() {
   const [from, to] = groups[page];
+  const sides = activeSides();
+  const modeLabel = edition === "both" ? "両方 — スイッチ編" : sideNames[sides[0]];
   element("sheet").classList.toggle("single", single);
+  element("sheet").classList.toggle("paired", edition === "both");
+  element("sheet-title").textContent = modeLabel;
+  element("chapter").textContent = chapterTitles[page];
   element("table-mode").setAttribute("aria-pressed", !single);
   element("single-mode").setAttribute("aria-pressed", single);
+  document.querySelectorAll("[data-edition]").forEach(button => {
+    button.setAttribute("aria-pressed", button.dataset.edition === edition);
+  });
   document.querySelectorAll("[data-page]").forEach(button => {
     if (Number(button.dataset.page) === page) button.setAttribute("aria-current", "page");
     else button.removeAttribute("aria-current");
   });
   const tableHead = '<div class="table-head" aria-hidden="true"><span>質問</span><span>1</span><span>2</span><span>3</span></div>';
-  element("questions").innerHTML = single
-    ? row(question)
-    : tableHead + questions.slice(from, to).map((_, i) => row(from + i)).join("");
-  element("ex").hidden = single ? question !== questions.length - 1 : page !== groups.length - 1;
+  const indices = single ? [question] : questions.slice(from, to).map((_, i) => from + i);
+  element("questions").innerHTML = tableHead + indices.map(i =>
+    '<div class="scene">' + sides.map(side => row(i, side)).join("") + '</div>'
+  ).join("");
+  const showExtras = single ? question === questions.length - 1 : page === groups.length - 1;
+  element("ex").hidden = !showExtras;
+  if (showExtras) {
+    element("extra-list").innerHTML = sides.map(side =>
+      '<div>' + (sides.length === 2 ? '<b>' + sideNames[side] + '</b>' : '') +
+      '<ol>' + extras.map(extra => '<li>' + extra[side] + '</li>').join("") + '</ol></div>'
+    ).join("");
+  } else {
+    element("ex").open = false;
+  }
   element("range").textContent = single ? pad(question + 1) + " / 40" : (page + 1) + " / 3 ページ";
   element("prev").disabled = (single ? question : page) === 0;
   element("next").disabled = single ? question === questions.length - 1 : page === groups.length - 1;
@@ -213,11 +289,13 @@ function render() {
   element("next").textContent = single ? "次の質問" : "次のページ";
   element("save-page").textContent = (page + 1) + "ページ目を保存";
   element("share").textContent = (page + 1) + "ページ目を共有";
+  element("reset-description").textContent = modeLabel + "の回答をこのブラウザから消去します。";
   updateProgress();
 }
 
 function focusSheet() {
-  element("sheet-title").focus({preventScroll: true});
+  const destination = single ? element("q-" + activeSides()[0] + "-" + question) : element("sheet-title");
+  destination.focus({preventScroll: true});
   element("sheet").scrollIntoView({block: "start"});
 }
 
@@ -227,27 +305,32 @@ function goToPage(index) {
   render();
 }
 
+function showQuestion(index) {
+  question = index;
+  page = groups.findIndex(([from, to]) => question >= from && question < to);
+  render();
+}
+
 function navigate(step) {
-  if (single) {
-    question += step;
-    page = groups.findIndex(([from, to]) => question >= from && question < to);
-    render();
-  } else {
-    goToPage(page + step);
-  }
+  if (single) showQuestion(question + step);
+  else goToPage(page + step);
   focusSheet();
 }
 
-element("extra-list").replaceChildren(...extras.map(extra => {
-  const item = document.createElement("li");
-  item.textContent = extra;
-  return item;
-}));
 element("questions").addEventListener("change", event => {
   if (!event.target.matches("input[type=radio]")) return;
-  answers[Number(event.target.dataset.question)] = Number(event.target.value);
+  const {side, question: index} = event.target.dataset;
+  answers[Number(side)][Number(index)] = Number(event.target.value);
+  if (!single) question = Number(index);
   saveAnswers();
   updateProgress();
+});
+document.querySelectorAll("[data-edition]").forEach(button => {
+  button.addEventListener("click", () => {
+    edition = button.dataset.edition;
+    saveAnswers();
+    render();
+  });
 });
 document.querySelectorAll("[data-page]").forEach(button => {
   button.addEventListener("click", () => goToPage(Number(button.dataset.page)));
@@ -262,7 +345,7 @@ element("reset").onclick = () => {
 };
 element("reset-dialog").addEventListener("close", event => {
   if (event.target.returnValue !== "reset") return;
-  answers = empty();
+  activeSides().forEach(side => { answers[side] = empty(); });
   saveAnswers();
   goToPage(0);
   focusSheet();
@@ -283,7 +366,7 @@ const artwork = {
 const japaneseWords = typeof Intl.Segmenter === "function"
   ? new Intl.Segmenter("ja", {granularity: "word"})
   : null;
-function drawPage(index, values) {
+function drawPage(index, side, values) {
   const {width, height, paper, pink, text, mint, japanese, round} = artwork;
   const canvas = document.createElement("canvas");
   canvas.width = width;
@@ -359,33 +442,35 @@ function drawPage(index, values) {
     }
   }
   fill(paper, 0, 0, width, height);
-  ink.lineCap = "round";
+  const motif = side === 0 ? "♠" : "♡";
   for (const x of [74, 148, 223, 297, 371, 1165, 1239, 1313, 1388, 1462]) {
-    line(x - 20, 55, x + 20, 90, 11, pink);
-    line(x + 20, 55, x - 20, 90, 11, pink);
+    type(motif, x, 74, {size: 54, color: pink, align: "center"});
   }
-  ink.lineCap = "butt";
   capsule(418, 47, 700, 52, 26, pink);
-  type((index + 1) + "  /  3", 768, 74, {size: 34, color: "#3e1231", face: "Arial", weight: 900, align: "center"});
+  type(motif + (side === 0 ? "  S SIDE" : "  M SIDE") + "     " + (index + 1) + " / 3", 768, 74, {
+    size: 34, color: "#3e1231", weight: 900, align: "center"
+  });
   capsule(48, 166, 24, 1818, 12, pink);
   capsule(1464, 166, 24, 1818, 12, pink);
   const first = index === 0;
   const legendY = first ? 332 : 187;
   if (first) {
-    type("あなたなら、どのマスにチェックする？", 637, 155, {size: 33, align: "center"});
-    type("これって変態？判定シート", 148, 250, {size: 91, face: japanese, weight: 900, color: pink, max: 987});
+    type(chapterTitles[index], 637, 155, {size: 34, align: "center"});
+    type("これって変態？性癖判定シート", 148, 250, {size: 74, face: japanese, weight: 900, color: pink, max: 987});
     capsule(1152, 124, 231, 194, 97, pink);
-    type("性癖・", 1268, 193, {size: 45, color: "#32142d", align: "center"});
-    type("フェチ編", 1268, 248, {size: 44, color: "#32142d", align: "center"});
+    type(side === 0 ? "♠ S編" : "♡ M編", 1268, 193, {size: 46, color: "#32142d", align: "center"});
+    type(side === 0 ? "したい側" : "されたい側", 1268, 248, {size: 34, color: "#32142d", align: "center"});
   } else {
-    type("これって変態？判定シート　性癖・フェチ編", 148, 147, {size: 28});
+    type(sideNames[side], 148, 147, {size: 29});
+    type(chapterTitles[index], 1388, 147, {size: 29, align: "right"});
   }
   fill(pink, 148, legendY, 1240, 55);
   fill(mint, 152, legendY + 4, 1232, 47);
   [383, 768, 1153].forEach((x, i) => {
     type(labels[i], x, legendY + 28, {size: 36, weight: 900, align: "center"});
   });
-  type("成人向けの架空の場面です。実際の行為は成人同士の同意が前提です。", 149, legendY + 83, {size: 24});
+  type("架空の場面です。実際の行為は成人全員が自分の意思で同意し、いつでも中止できることが前提です。", 149, legendY + 77, {size: 22});
+  type("心理診断ではありません。無関係な第三者は巻き込みません。", 149, legendY + 109, {size: 21});
   const columns = [1148, 1244, 1340];
   const startY = first ? 474 : 328;
   const [from, to] = groups[index];
@@ -399,23 +484,23 @@ function drawPage(index, values) {
     const y = startY + (i - from + .5) * pitch;
     type(pad(i + 1) + ".", 148, y, {size: 66, face: "Arial", weight: 900, color: mint, outline: true});
     ink.font = "700 34px " + round;
-    const lines = wrap(questions[i], 811);
+    const lines = wrap(questions[i][side], 811);
     lines.forEach((part, j) => type(part, 275, y + (j - (lines.length - 1) / 2) * 40, {size: 34, max: 811}));
     columns.forEach((x, j) => box(x, y, values[i] === j + 1));
     fill(pink, 148, startY + (i - from + 1) * pitch, 1240, 5);
   }
   if (index === 2) {
     type("EX.", 148, 1593, {size: 60, face: "Arial", weight: 900, color: mint, outline: true});
-    type("追加質問（自由回答）", 274, 1593, {size: 33, weight: 900});
+    type("性癖暴露タイム（自由回答）", 274, 1593, {size: 33, weight: 900});
     fill(pink, 148, 1634, 1240, 4);
     fill(pink, 765, 1637, 3, 290);
-    extras.forEach((prompt, i) => {
+    extras.forEach((prompts, i) => {
       const col = Math.floor(i / 4);
       const y = 1637 + (i % 4) * 73;
       const x = 148 + col * 620;
       type(String(i + 1) + ".", x + 6, y + 33, {size: 27, face: "Arial", weight: 900});
       ink.font = "700 26px " + round;
-      const lines = wrap(prompt, 562);
+      const lines = wrap(prompts[side], 562);
       lines.forEach((part, j) => {
         type(part, x + 43, y + 33 + (j - (lines.length - 1) / 2) * 30, {size: 26, max: 562});
       });
@@ -444,26 +529,27 @@ function download(blob, name) {
   setTimeout(() => URL.revokeObjectURL(url), 30000);
 }
 async function exportImage({all = false, blank = false, share = false} = {}) {
-  const current = page;
-  const values = blank ? empty() : answers.slice();
-  const name = "hentai-sheet-" + (all ? (blank ? "blank-1-3" : "1-3") : current + 1) + ".png";
+  const sides = activeSides();
+  const pages = all ? groups.map((_, index) => index) : [page];
+  const values = blank ? [empty(), empty()] : answers;
+  const name = "hentai-sheet-" + edition + "-" + (all ? (blank ? "blank-1-3" : "1-3") : page + 1) + ".png";
   try {
-    let canvas;
-    if (all) {
-      canvas = document.createElement("canvas");
-      canvas.width = artwork.width;
-      canvas.height = artwork.height * groups.length;
-      const ink = canvas.getContext("2d");
-      groups.forEach((_, i) => ink.drawImage(drawPage(i, values), 0, i * artwork.height));
-    } else {
-      canvas = drawPage(current, values);
-    }
+    const scale = sides.length === 2 && all ? .75 : 1;
+    const width = artwork.width * scale;
+    const height = artwork.height * scale;
+    const canvas = document.createElement("canvas");
+    canvas.width = width * sides.length;
+    canvas.height = height * pages.length;
+    const ink = canvas.getContext("2d");
+    pages.forEach((index, y) => sides.forEach((side, x) => {
+      ink.drawImage(drawPage(index, side, values[side]), x * width, y * height, width, height);
+    }));
     const blob = await imageBlob(canvas);
     if (share && navigator.share && navigator.canShare) {
       const files = [new File([blob], name, {type: "image/png"})];
       if (navigator.canShare({files})) {
         try {
-          await navigator.share({files, title: "これって変態？判定シート"});
+          await navigator.share({files, title: "これって変態？性癖判定シート"});
           return;
         } catch (error) {
           if (error.name === "AbortError") return;
