@@ -1,11 +1,3 @@
-Warning: fs was declared with const; use let for reassignable variables.
-Warning: p was declared with const; use let for reassignable variables.
-Warning: original was declared with const; use let for reassignable variables.
-Warning: credit was declared with const; use let for reassignable variables.
-Warning: a was declared with const; use let for reassignable variables.
-Warning: b was declared with const; use let for reassignable variables.
-Warning: figures was declared with const; use let for reassignable variables.
-Warning: block was declared with const; use let for reassignable variables.
 ---
 layout: post
 title: "これって変態？判定シート"
