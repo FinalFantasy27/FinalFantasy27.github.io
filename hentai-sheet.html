@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f1eff1">
+<meta name="description" content="性癖・フェチをテーマにした全40問。あなたの感覚で3択から選び、記入したシートを画像で保存できます。">
+<title>これって変態？判定シート｜性癖・フェチ編</title>
+<style>
+:root{--paper:#f0eef0;--white:#fffcfe;--mint:#a3ffda;--hot:#ff29ac;--accent:#ac006c;--ink:#32142d;--muted:#685160;--line:#dccdd9;--body:"Hiragino Sans","Yu Gothic","Meiryo",system-ui,sans-serif}
+*{box-sizing:border-box} [hidden]{display:none!important} html{scroll-behavior:smooth} body{margin:0;background:var(--paper);color:var(--ink);font:500 1rem/1.65 var(--body)} button,a{-webkit-tap-highlight-color:transparent} button{color:inherit;font:inherit;cursor:pointer} a{color:var(--accent);text-underline-offset:.2em} button:focus-visible,a:focus-visible,input:focus-visible+span{outline:3px solid var(--accent);outline-offset:3px} button:disabled{opacity:.48;cursor:default} button,a,input{touch-action:manipulation}
+.skip{position:absolute;left:.75rem;top:-5rem;z-index:5;background:white;padding:.65rem}.skip:focus{top:.75rem}
+.shell{max-width:1128px;margin:auto;padding:0 28px}.mast{height:70px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{color:var(--ink);display:flex;align-items:center;gap:9px;font-size:.88rem;font-weight:900;text-decoration:none}.mark{width:26px;height:26px;background:var(--hot);color:var(--ink);display:grid;place-items:center;border-radius:6px;font:900 24px/1 Arial}.mast>a:last-child{font-size:.85rem;font-weight:800;color:var(--ink)}
+.hero{position:relative;isolation:isolate;overflow:hidden;padding:35px 40px 28px;border:1px solid #e6c2db;border-top:5px solid var(--hot);border-radius:12px;background:var(--white)}.hero::after{content:"";position:absolute;z-index:-1;width:450px;height:450px;border-radius:50%;right:-105px;top:-205px;background:radial-gradient(circle,#f39ed5 1.1px,transparent 1.9px) 0 0/11px 11px,#ffebf8;transform:rotate(-12deg)}.hero-art{position:absolute;right:11%;top:21%;display:grid;grid-template-columns:repeat(2,1fr);gap:8px;transform:rotate(-13deg);pointer-events:none}.hero-art i{width:52px;height:52px;display:grid;place-items:center;background:var(--mint);border:2px solid var(--ink);box-shadow:3px 3px var(--ink);font:900 37px/1 Arial;font-style:normal}.hero-art i:nth-child(2){background:var(--hot)}.hero-art i:nth-child(3){background:#fff}.edition{display:inline-block;background:var(--mint);padding:.18rem .72rem;border:1px solid #70d2b0;border-radius:3px;font-size:.85rem;font-weight:900;letter-spacing:.12em;margin:0 0 12px}h1{font-size:clamp(2.1rem,5.5vw,4.1rem);line-height:1.13;letter-spacing:-.055em;margin:0;font-weight:900}h1 span{color:var(--accent);display:block;font-size:.75em;letter-spacing:.005em;margin:.14em 0 0}.intro{font-weight:800;margin:17px 0 4px}.context{font-size:.875rem;color:var(--muted);margin:0;max-width:39rem}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) 290px;align-items:start;gap:22px;margin-top:24px}.progressbox{grid-column:2;grid-row:1;position:sticky;top:16px;display:grid;gap:15px}.panel{border:1px solid var(--line);border-radius:9px;background:var(--white);padding:20px}.panel h2{font-size:1rem;margin:0;font-weight:900}.progress-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.progress-top output{font:800 1.5rem/1 Arial}.progress-top output span{font:700 .88rem/1 Arial;color:var(--muted)}progress{display:block;width:100%;height:8px;border:0;border-radius:50px;overflow:hidden;background:#f1e2eb;margin:13px 0 15px;appearance:none}progress::-webkit-progress-bar{background:#f1e2eb}progress::-webkit-progress-value{background:var(--hot)}progress::-moz-progress-bar{background:var(--hot)}.totals{margin:0;display:grid;gap:6px}.totals div{display:flex;justify-content:space-between;align-items:center;font-size:.87rem}.totals dd{margin:0;font-weight:900;font-variant-numeric:tabular-nums}.totals dt b{margin-right:.28em;color:var(--accent)}.totals div:last-child{margin-top:4px;border-top:1px solid var(--line);padding-top:8px;color:var(--muted)}.saved{color:var(--muted);font-size:.8rem;margin:10px 0 0}
+.actions{display:grid;gap:8px;margin-top:10px}.actions button,.pager button,.dialog-actions button{min-height:43px;padding:.4rem .65rem;border:1px solid var(--line);border-radius:5px;background:white;font-size:.875rem;font-weight:800}.actions button:hover,.pager button:not(:disabled):hover,.dialog-actions button:hover{border-color:var(--accent)}button.primary{background:var(--mint);border-color:#69c9a5}.actions .reset{border-color:transparent;background:transparent;color:var(--accent);padding-bottom:0;min-height:36px}.actions .reset:hover{border-color:transparent;text-decoration:underline}
+.sheet{grid-column:1;grid-row:1;min-width:0;background:var(--white);border:1px solid var(--line);border-radius:9px;overflow:clip}.sheet-top{padding:20px 22px 14px}.sheet-topline{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.sheet h2{margin:0;font-size:1.35rem;font-weight:900}.mode{display:flex;background:#f5eaf2;border-radius:5px;padding:3px;gap:1px}.mode button{background:transparent;border:0;border-radius:3px;font-size:.8rem;font-weight:800;padding:.42rem .55rem}.mode [aria-pressed=true]{background:white;color:var(--accent);box-shadow:0 1px 3px #41203d25}
+.pages{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:13px}.pages button{min-height:43px;border:1px solid var(--line);border-radius:4px;background:white;display:flex;align-items:center;justify-content:center;gap:.6em;font-weight:850;font-size:.9rem;white-space:nowrap}.pages button small{font-size:.76rem;color:var(--muted)}.pages [aria-current=page]{background:var(--mint);border-color:#66bf9e;box-shadow:0 2px 0 #66bf9e}.legend{position:sticky;top:0;z-index:2;display:flex;justify-content:center;flex-wrap:wrap;gap:4px 16px;margin:0;padding:8px 12px;background:#fce1f2;border-block:1px solid #efbadb;color:var(--accent);font-weight:900;font-size:.86rem}
+.questions{padding:0 22px}.table-head,.row{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,44px);gap:4px;align-items:center}.table-head{color:var(--accent);font-size:.85rem;font-weight:900;min-height:41px;border-bottom:2px solid #ea83c5}.table-head span:not(:first-child){text-align:center}.table-head span:first-child{color:var(--muted)}.row{min-height:66px;border-bottom:1px solid #ead0e2}.row:focus-within{background:#fff7fc}.prompt{display:flex;gap:10px;align-items:baseline;font-weight:750;line-height:1.55;padding:9px 4px 9px 0}.number{flex:none;color:var(--accent);font:900 1.18rem/1 Arial,sans-serif;min-width:25px;font-variant-numeric:tabular-nums}.answer{place-self:center;display:grid;place-items:center;width:44px;height:44px;position:relative;cursor:pointer}.answer input{position:absolute;opacity:0;inset:0;margin:0;width:100%;height:100%;cursor:pointer}.box{width:25px;height:25px;border:2px solid var(--accent);border-radius:3px;display:grid;place-items:center;background:white;color:transparent;font:900 1rem/1 Arial,sans-serif;pointer-events:none}.answer:hover .box{background:#ffecf8}.answer input:checked+.box{color:#fff;background:var(--accent)}.answer:nth-of-type(2) input:checked+.box{background:var(--hot);color:var(--ink)}.answer:nth-of-type(3) input:checked+.box{background:var(--mint);color:var(--ink);border-color:#437966}
+.single .row{grid-template-columns:1fr;gap:8px;padding:23px 0}.single .prompt{font-size:clamp(1.15rem,3vw,1.55rem);padding:0 0 8px;display:grid}.single .number{font-size:2.1rem}.single .answer{place-self:stretch;width:auto;height:46px;border:1px solid var(--line);border-radius:5px;display:flex;gap:12px;padding:7px 10px}.single .answer:has(input:checked){border-color:var(--accent);background:#fff0fa}.single .table-head{display:none}.answer-name{display:none;pointer-events:none}.single .answer-name{display:inline;font-weight:800}.pager{padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:7px}.pager span{font-size:.82rem;color:var(--muted);text-align:center}
+.ex{margin:15px 22px 4px;padding:12px 16px;background:#ebfff7;border:1px solid #a6dbc7;border-radius:5px}.ex summary{cursor:pointer;color:var(--ink);font-weight:900}.ex ol{margin:.7rem 0 .2rem;padding-left:1.5rem}.ex li+li{margin-top:.3rem}
+footer{margin:34px 0 0;padding:23px 0 36px;border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}footer h2{margin:0 0 .6rem;font-size:1.15rem;color:var(--ink)}.credits{display:grid;grid-template-columns:1fr 1fr;gap:8px 26px}footer p{margin:0 0 6px}footer b{color:var(--ink)}
+dialog{background:var(--white);border:2px solid var(--accent);border-radius:9px;color:var(--ink);max-width:min(440px,calc(100% - 32px));padding:23px}dialog::backdrop{background:#2b122c77}dialog h2{font-size:1.25rem;margin:0}.dialog-actions{display:flex;justify-content:flex-end;gap:8px}#toast{position:fixed;z-index:6;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:9px 15px;border-radius:8px;max-width:min(92vw,550px);width:max-content;margin:0;font-size:.85rem}#toast:empty{display:none}
+@media(max-width:810px){.workspace{grid-template-columns:minmax(0,1fr) 228px;gap:12px}.shell{padding-inline:18px}.panel{padding:13px}.hero-art{right:9%}.questions{padding-inline:14px}.sheet-top,.pager{padding-inline:14px}}
+@media(max-width:640px){.shell{padding-inline:12px}.mast{height:56px}.hero{padding:22px 16px 18px}.hero::after{width:280px;height:280px;right:-130px;top:-140px}.hero-art{right:7%;top:23px;gap:4px}.hero-art i{width:25px;height:25px;font-size:18px;box-shadow:2px 2px var(--ink)}.intro{font-size:.9rem}.context{font-size:.8rem}.workspace{display:flex;flex-direction:column;gap:12px;margin-top:13px}.progressbox{display:contents}.progressbox .panel,.sheet{width:100%}.progressbox .panel:last-child{order:2}.sheet{order:1}.progressbox .panel:first-child{padding:10px 12px}.progress-top output{font-size:1.2rem}progress{margin:8px 0}.totals{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 9px}.totals div{gap:4px;font-size:.76rem}.totals div:last-child{margin:0;padding:0;border:0}.totals dt b{margin-right:.15em}.saved{font-size:.75rem;margin-top:5px}.sheet-top{padding-top:13px}.sheet h2{font-size:1.16rem}.legend{font-size:.79rem;gap:3px 10px}.questions{padding-inline:10px}.table-head,.row{grid-template-columns:minmax(0,1fr) repeat(3,44px);gap:0}.prompt{gap:5px;font-size:.91rem}.number{font-size:1rem;min-width:21px}.row{min-height:59px}.credits{grid-template-columns:1fr}.actions{grid-template-columns:1fr 1fr}.ex{margin-inline:12px}}
+.mobile-export{display:none}
+@media(max-width:640px){.mobile-export{display:inline-block;margin-top:3px;font-size:.78rem;font-weight:800}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#sheet">質問へ移動</a>
+<div class="shell">
+<header class="mast"><a class="brand" href="#top"><span class="mark" aria-hidden="true">×</span>変態判定</a><a href="#credits">出典・関連リンク</a></header>
+<section class="hero" id="top" aria-labelledby="title">
+<div class="hero-art" aria-hidden="true"><i>×</i><i>✓</i><i></i><i>×</i></div>
+<p class="edition">性癖・フェチ編</p>
+<h1 id="title">これって変態？<span>判定シート</span></h1>
+<p class="intro">全40問。あなたなら、どのマスにチェックする？</p>
+<p class="context">大人向けの架空のシチュエーションです。実際の行為は、成人同士の同意が前提です。答えに正解はありません。答えにくい項目は飛ばせます。</p>
+</section>
+<main class="workspace">
+<aside class="progressbox" aria-label="回答状況と画像">
+  <section class="panel" aria-labelledby="progress-title">
+    <div class="progress-top"><h2 id="progress-title">回答の進み具合</h2><output id="count" aria-live="polite">0 <span>/ 40</span></output></div>
+    <progress id="progress" aria-labelledby="progress-title" max="40" value="0"></progress>
+    <dl class="totals" id="totals"><div><dt><b>①</b>変態</dt><dd>0</dd></div><div><dt><b>②</b>ちょっと変態</dt><dd>0</dd></div><div><dt><b>③</b>全然普通</dt><dd>0</dd></div><div><dt>未回答</dt><dd>40</dd></div></dl>
+    <p class="saved" id="saved">回答はこのブラウザに保存されます。</p>
+    <a class="mobile-export" href="#export-title">画像の保存・共有へ</a>
+  </section>
+  <section class="panel" aria-labelledby="export-title">
+    <h2 id="export-title">画像を保存・共有</h2>
+    <div class="actions">
+      <button class="primary" id="save-page">このページを保存</button>
+      <button id="save-all">全3ページを保存</button>
+      <button id="share">このページを共有</button>
+      <button id="blank">白紙3ページを保存</button>
+      <button class="reset" id="reset" disabled>回答をリセット</button>
+    </div>
+  </section>
+</aside>
+<section class="sheet" id="sheet" aria-labelledby="sheet-title">
+  <div class="sheet-top">
+    <div class="sheet-topline"><h2 id="sheet-title" tabindex="-1">判定シート</h2><div class="mode" role="group" aria-label="表示形式"><button id="table-mode" aria-pressed="true">一覧</button><button id="single-mode" aria-pressed="false">1問ずつ</button></div></div>
+    <nav class="pages" aria-label="シートのページ">
+      <button data-page="0" aria-current="page">1 / 3 <small>01–13</small></button>
+      <button data-page="1">2 / 3 <small>14–28</small></button>
+      <button data-page="2">3 / 3 <small>29–40</small></button>
+    </nav>
+  </div>
+  <p class="legend"><span>① 変態</span><span>② ちょっと変態</span><span>③ 全然普通</span></p>
+  <div class="questions" id="questions"></div>
+  <details class="ex" id="ex" hidden><summary>EX　追加質問（自由回答）</summary><ol id="extra-list"></ol></details>
+  <nav class="pager" aria-label="前後の移動"><button id="prev">前のページ</button><span id="range"></span><button id="next">次のページ</button></nav>
+</section>
+</main>
+<footer id="credits">
+<h2>出典・クレジット</h2>
+<div class="credits">
+<div><p><b>出典</b>　<a href="https://x.com/sukosuko_sukoya/status/2107121927278166034" target="_blank" rel="noopener noreferrer">健屋花那さんのX投稿「これって浮気？判定シート」</a></p>
+<p>健屋花那（すこや かな）は、にじさんじ所属のVTuberです。<br><a href="https://www.nijisanji.jp/talents/l/kana-sukoya" target="_blank" rel="noopener noreferrer">公式紹介</a>　<a href="https://x.com/sukosuko_sukoya" target="_blank" rel="noopener noreferrer">X @sukosuko_sukoya</a></p>
+<p><b>プロンプト</b>　<a href="https://finalfantasy27.github.io/" target="_blank" rel="noopener noreferrer">finalfantasy27.github.io</a></p>
+<p><b>シートデザイン</b>　ChatGPT Chat・ChatGPT Sol 6.2</p></div>
+<div><p><b>着想を得た配信</b><br><a href="https://www.youtube.com/watch?v=ipK84Pp3XwQ" target="_blank" rel="noopener noreferrer">【 神岡家 】神岡家の気まぐれにゃじお 第62回👻🍙【 猫又おかゆ/椎名唯華 】</a></p>
+<p><b>関連リンク</b><br><a href="https://zerobeyondlogic.github.io/uwaki-sheet/?lang=ja" target="_blank" rel="noopener noreferrer">これって浮気？判定シート（zerobeyondlogic）</a><br><a href="https://ikura1.github.io/uwaki-hantei/" target="_blank" rel="noopener noreferrer">これって浮気？判定シート（ikura1）</a></p></div>
+</div>
+</footer>
+</div>
+<dialog id="reset-dialog" aria-labelledby="reset-title"><form method="dialog"><h2 id="reset-title">回答をリセットしますか？</h2><p>このブラウザに保存された回答をすべて消去します。</p><div class="dialog-actions"><button value="cancel" autofocus>キャンセル</button><button class="primary" value="reset">リセット</button></div></form></dialog>
+<p id="toast" role="status"></p>
+<noscript><p>回答や画像の保存にはJavaScriptが必要です。</p></noscript>
+<script>
+const questions = [
+  "好きな人の低い声にドキッとする",
+  "ささやき声のASMRを何度も聴く",
+  "眼鏡を外す瞬間にときめく",
+  "手や指の形に惹かれる",
+  "腕まくりしたときに見える前腕が好き",
+  "うなじが見える髪型に弱い",
+  "寝起きの少しかすれた声が好き",
+  "好きな人の笑い声を聞くだけでときめく",
+  "靴音だけで相手の姿を想像してしまう",
+  "スーツ姿のネクタイを緩める仕草が好き",
+  "手袋を外す仕草に見とれる",
+  "好きな人の香水を思い出してドキッとする",
+  "普段とのギャップだけで急に相手が気になる",
+  "恋人に借りた服の匂いをかいで落ち着く",
+  "恋人に呼ばれたいあだ名をこっそり考える",
+  "恋人に好きな服やアクセサリーを着けてほしいと思う",
+  "お互いに選んだ衣装でコスプレを楽しむ",
+  "恋人に耳元で名前をささやいてもらう",
+  "相手にちょっと意地悪なセリフを言ってもらう",
+  "恋人にじっと見つめられるだけで照れる",
+  "普段は丁寧な相手に二人きりのときだけタメ口で話してほしい",
+  "お互いがいいなら、二人だけの甘いセリフを録音する",
+  "恋人に一日だけ自分の呼び方を変えてもらう",
+  "二人で初対面のふりをしてデートする",
+  "フィクションの壁ドンにときめく",
+  "恋人と主人と執事の役になりきって会話する",
+  "合意の上で、目隠しをして声だけで相手を当てる",
+  "お互いが望むなら、恋人とおそろいのチョーカーを着ける",
+  "現実では興味がなくても、創作では強気な相手に惹かれる",
+  "同意のあるロールプレイで、普段とは逆の立場を演じたい",
+  "自分の好きなシチュエーションを台本にしてみる",
+  "成人キャラクターとの恋愛を想像して楽しむ",
+  "現実では着ない衣装を、空想の中で身につける",
+  "人外の成人キャラクターにときめく",
+  "フィクションでは悪役の物腰に惹かれる",
+  "恋人と、お互いのフェチをクイズにする",
+  "恋人と二人だけの設定を考えて、その役で会話する",
+  "実際にしたいかどうかとは別に、好きなシチュエーションを語る",
+  "空想の中だけで楽しんでいる性癖がある",
+  "相手と好みが違っても、互いの性癖を知るのが楽しい"
+];
+const extras = [
+  "自分は変態だと思いますか？",
+  "自分はSとM、どちらだと思いますか？",
+  "恋人に自分の性癖を全部知られても平気ですか？",
+  "理解はできないけど許容できる性癖はありますか？",
+  "逆に、絶対に理解できない性癖はありますか？",
+  "好きな人が相手なら判定は変わりますか？",
+  "妄想するだけの場合と、実際にする場合では判定は変わりますか？",
+  "相手が自分より変態だったら嬉しいですか？"
+];
+const labels = ["① 変態", "② ちょっと変態", "③ 全然普通"];
+const groups = [[0, 13], [13, 28], [28, 40]];
+const storageKey = "korette-hentai-sheet-answers-v1";
+const empty = () => Array(questions.length).fill(0);
+const pad = number => String(number).padStart(2, "0");
+const element = id => document.getElementById(id);
+let answers = empty();
+let page = 0;
+let question = 0;
+let single = false;
+let toastTimer;
+try {
+  const previous = JSON.parse(localStorage.getItem(storageKey));
+  if (Array.isArray(previous)) answers = answers.map((_, i) => [1, 2, 3].includes(previous[i]) ? previous[i] : 0);
+} catch {
+  element("saved").textContent = "このブラウザでは回答を保存できません。";
+}
+
+function saveAnswers() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(answers));
+  } catch {
+    element("saved").textContent = "このブラウザでは回答を保存できません。";
+  }
+}
+
+function updateProgress() {
+  const counts = [0, 0, 0, 0];
+  for (const answer of answers) counts[answer]++;
+  const answered = questions.length - counts[0];
+  element("count").firstChild.data = answered + " ";
+  element("progress").value = answered;
+  element("totals").querySelectorAll("dd").forEach((cell, i) => {
+    cell.textContent = counts[(i + 1) % 4];
+  });
+  element("reset").disabled = !answered;
+}
+
+function row(i) {
+  const prompt = '<div class="prompt" id="q-' + i + '"><span class="number">' +
+    pad(i + 1) + '</span><span>' + questions[i] + '</span></div>';
+  const choices = labels.map((label, j) =>
+    '<label class="answer" title="' + label + '"><input type="radio" name="answer-' + i +
+    '" data-question="' + i + '" value="' + (j + 1) + '" aria-label="' + label + '"' +
+    (answers[i] === j + 1 ? ' checked' : '') +
+    '><span class="box" aria-hidden="true">✓</span><span class="answer-name" aria-hidden="true">' + label + '</span></label>'
+  ).join("");
+  return '<div class="row" role="group" aria-labelledby="q-' + i + '">' + prompt + choices + '</div>';
+}
+
+function render() {
+  const [from, to] = groups[page];
+  element("sheet").classList.toggle("single", single);
+  element("table-mode").setAttribute("aria-pressed", !single);
+  element("single-mode").setAttribute("aria-pressed", single);
+  document.querySelectorAll("[data-page]").forEach(button => {
+    if (Number(button.dataset.page) === page) button.setAttribute("aria-current", "page");
+    else button.removeAttribute("aria-current");
+  });
+  const tableHead = '<div class="table-head" aria-hidden="true"><span>質問</span><span>1</span><span>2</span><span>3</span></div>';
+  element("questions").innerHTML = single
+    ? row(question)
+    : tableHead + questions.slice(from, to).map((_, i) => row(from + i)).join("");
+  element("ex").hidden = single ? question !== questions.length - 1 : page !== groups.length - 1;
+  element("range").textContent = single ? pad(question + 1) + " / 40" : (page + 1) + " / 3 ページ";
+  element("prev").disabled = (single ? question : page) === 0;
+  element("next").disabled = single ? question === questions.length - 1 : page === groups.length - 1;
+  element("prev").textContent = single ? "前の質問" : "前のページ";
+  element("next").textContent = single ? "次の質問" : "次のページ";
+  element("save-page").textContent = (page + 1) + "ページ目を保存";
+  element("share").textContent = (page + 1) + "ページ目を共有";
+  updateProgress();
+}
+
+function focusSheet() {
+  element("sheet-title").focus({preventScroll: true});
+  element("sheet").scrollIntoView({block: "start"});
+}
+
+function goToPage(index) {
+  page = index;
+  question = groups[page][0];
+  render();
+}
+
+function navigate(step) {
+  if (single) {
+    question += step;
+    page = groups.findIndex(([from, to]) => question >= from && question < to);
+    render();
+  } else {
+    goToPage(page + step);
+  }
+  focusSheet();
+}
+
+element("extra-list").replaceChildren(...extras.map(extra => {
+  const item = document.createElement("li");
+  item.textContent = extra;
+  return item;
+}));
+element("questions").addEventListener("change", event => {
+  if (!event.target.matches("input[type=radio]")) return;
+  answers[Number(event.target.dataset.question)] = Number(event.target.value);
+  saveAnswers();
+  updateProgress();
+});
+document.querySelectorAll("[data-page]").forEach(button => {
+  button.addEventListener("click", () => goToPage(Number(button.dataset.page)));
+});
+element("table-mode").onclick = () => { single = false; render(); };
+element("single-mode").onclick = () => { single = true; render(); };
+element("prev").onclick = () => navigate(-1);
+element("next").onclick = () => navigate(1);
+element("reset").onclick = () => {
+  element("reset-dialog").returnValue = "cancel";
+  element("reset-dialog").showModal();
+};
+element("reset-dialog").addEventListener("close", event => {
+  if (event.target.returnValue !== "reset") return;
+  answers = empty();
+  saveAnswers();
+  goToPage(0);
+  focusSheet();
+  notify("回答をリセットしました。");
+});
+function notify(message) {
+  clearTimeout(toastTimer);
+  element("toast").textContent = message;
+  toastTimer = setTimeout(() => { element("toast").textContent = ""; }, 4600);
+}
+
+const artwork = {
+  width: 1536, height: 2048,
+  paper: "#e1e2e3", pink: "#ff2bb3", text: "#ac006e", mint: "#a2ffdb",
+  japanese: '"Hiragino Sans","Yu Gothic","Meiryo",sans-serif',
+  round: '"Hiragino Maru Gothic ProN","Meiryo","Yu Gothic",sans-serif'
+};
+const japaneseWords = typeof Intl.Segmenter === "function"
+  ? new Intl.Segmenter("ja", {granularity: "word"})
+  : null;
+function drawPage(index, values) {
+  const {width, height, paper, pink, text, mint, japanese, round} = artwork;
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+  const ink = canvas.getContext("2d");
+  ink.textBaseline = "middle";
+  function fill(color, ...bounds) {
+    ink.fillStyle = color;
+    ink.fillRect(...bounds);
+  }
+  function capsule(x, y, w, h, r, color) {
+    ink.beginPath();
+    ink.roundRect(x, y, w, h, r);
+    ink.fillStyle = color;
+    ink.fill();
+  }
+  function line(x1, y1, x2, y2, size, color) {
+    ink.beginPath();
+    ink.moveTo(x1, y1);
+    ink.lineTo(x2, y2);
+    ink.strokeStyle = color;
+    ink.lineWidth = size;
+    ink.stroke();
+  }
+  function type(content, x, y, options = {}) {
+    const {size = 36, face = round, weight = 700, color = text,
+      align = "left", max = 1500, outline = false} = options;
+    ink.font = weight + " " + size + "px " + face;
+    ink.textAlign = align;
+    if (outline) {
+      ink.strokeStyle = pink;
+      ink.lineWidth = 4;
+      ink.lineJoin = "round";
+      ink.strokeText(content, x, y, max);
+    }
+    ink.fillStyle = color;
+    ink.fillText(content, x, y, max);
+  }
+  function wrap(content, widthLimit) {
+    if (ink.measureText(content).width <= widthLimit) return [content];
+    const chunks = japaneseWords
+      ? [...japaneseWords.segment(content)].map(item => item.segment)
+      : [...content];
+    let best = [content];
+    let bestScore = Infinity;
+    let offset = 0;
+    for (const chunk of chunks.slice(0, -1)) {
+      offset += chunk.length;
+      const left = content.slice(0, offset);
+      const right = content.slice(offset);
+      if (/^[、。？！ー」）]/u.test(right) || /[「（]$/u.test(left)) continue;
+      const leftWidth = ink.measureText(left).width;
+      const rightWidth = ink.measureText(right).width;
+      if (leftWidth > widthLimit || rightWidth > widthLimit) continue;
+      const score = Math.abs(leftWidth - rightWidth) - (left.endsWith("、") ? 155 : 0);
+      if (score < bestScore) {
+        bestScore = score;
+        best = [left, right];
+      }
+    }
+    return best;
+  }
+  function box(x, y, selected) {
+    if (selected) fill(mint, x - 24, y - 24, 48, 48);
+    ink.strokeStyle = pink;
+    ink.lineWidth = 5;
+    ink.strokeRect(x - 24, y - 24, 48, 48);
+    if (selected) {
+      ink.lineCap = "round";
+      line(x - 12, y + 1, x - 4, y + 10, 5, text);
+      line(x - 4, y + 10, x + 13, y - 10, 5, text);
+      ink.lineCap = "butt";
+    }
+  }
+  fill(paper, 0, 0, width, height);
+  ink.lineCap = "round";
+  for (const x of [74, 148, 223, 297, 371, 1165, 1239, 1313, 1388, 1462]) {
+    line(x - 20, 55, x + 20, 90, 11, pink);
+    line(x + 20, 55, x - 20, 90, 11, pink);
+  }
+  ink.lineCap = "butt";
+  capsule(418, 47, 700, 52, 26, pink);
+  type((index + 1) + "  /  3", 768, 74, {size: 34, color: "#3e1231", face: "Arial", weight: 900, align: "center"});
+  capsule(48, 166, 24, 1818, 12, pink);
+  capsule(1464, 166, 24, 1818, 12, pink);
+  const first = index === 0;
+  const legendY = first ? 332 : 187;
+  if (first) {
+    type("あなたなら、どのマスにチェックする？", 637, 155, {size: 33, align: "center"});
+    type("これって変態？判定シート", 148, 250, {size: 91, face: japanese, weight: 900, color: pink, max: 987});
+    capsule(1152, 124, 231, 194, 97, pink);
+    type("性癖・", 1268, 193, {size: 45, color: "#32142d", align: "center"});
+    type("フェチ編", 1268, 248, {size: 44, color: "#32142d", align: "center"});
+  } else {
+    type("これって変態？判定シート　性癖・フェチ編", 148, 147, {size: 28});
+  }
+  fill(pink, 148, legendY, 1240, 55);
+  fill(mint, 152, legendY + 4, 1232, 47);
+  [383, 768, 1153].forEach((x, i) => {
+    type(labels[i], x, legendY + 28, {size: 36, weight: 900, align: "center"});
+  });
+  type("成人向けの架空の場面です。実際の行為は成人同士の同意が前提です。", 149, legendY + 83, {size: 24});
+  const columns = [1148, 1244, 1340];
+  const startY = first ? 474 : 328;
+  const [from, to] = groups[index];
+  const rowHeight = (index === 2 ? 1548 : 1928) - startY;
+  const pitch = rowHeight / (to - from);
+  fill(pink, 148, startY, 946, 5);
+  columns.forEach((x, i) => {
+    type(String(i + 1), x, startY - 14, {size: 51, color: pink, face: "Arial", weight: 900, align: "center"});
+  });
+  for (let i = from; i < to; i++) {
+    const y = startY + (i - from + .5) * pitch;
+    type(pad(i + 1) + ".", 148, y, {size: 66, face: "Arial", weight: 900, color: mint, outline: true});
+    ink.font = "700 34px " + round;
+    const lines = wrap(questions[i], 811);
+    lines.forEach((part, j) => type(part, 275, y + (j - (lines.length - 1) / 2) * 40, {size: 34, max: 811}));
+    columns.forEach((x, j) => box(x, y, values[i] === j + 1));
+    fill(pink, 148, startY + (i - from + 1) * pitch, 1240, 5);
+  }
+  if (index === 2) {
+    type("EX.", 148, 1593, {size: 60, face: "Arial", weight: 900, color: mint, outline: true});
+    type("追加質問（自由回答）", 274, 1593, {size: 33, weight: 900});
+    fill(pink, 148, 1634, 1240, 4);
+    fill(pink, 765, 1637, 3, 290);
+    extras.forEach((prompt, i) => {
+      const col = Math.floor(i / 4);
+      const y = 1637 + (i % 4) * 73;
+      const x = 148 + col * 620;
+      type(String(i + 1) + ".", x + 6, y + 33, {size: 27, face: "Arial", weight: 900});
+      ink.font = "700 26px " + round;
+      const lines = wrap(prompt, 562);
+      lines.forEach((part, j) => {
+        type(part, x + 43, y + 33 + (j - (lines.length - 1) / 2) * 30, {size: 26, max: 562});
+      });
+      fill(pink, x, y + 72, 620, 3);
+    });
+  }
+  type("出典　健屋花那「これって浮気？判定シート」", 148, 1966, {size: 23});
+  type("シートデザイン　ChatGPT Chat・ChatGPT Sol 6.2", 1388, 1966, {size: 23, align: "right"});
+  return canvas;
+}
+
+function imageBlob(canvas) {
+  return new Promise((resolve, reject) => canvas.toBlob(blob => {
+    if (blob) resolve(blob);
+    else reject(new Error("PNG image could not be encoded"));
+  }, "image/png"));
+}
+function download(blob, name) {
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.download = name;
+  link.href = url;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+}
+async function exportImage({all = false, blank = false, share = false} = {}) {
+  const current = page;
+  const values = blank ? empty() : answers.slice();
+  const name = "hentai-sheet-" + (all ? (blank ? "blank-1-3" : "1-3") : current + 1) + ".png";
+  try {
+    let canvas;
+    if (all) {
+      canvas = document.createElement("canvas");
+      canvas.width = artwork.width;
+      canvas.height = artwork.height * groups.length;
+      const ink = canvas.getContext("2d");
+      groups.forEach((_, i) => ink.drawImage(drawPage(i, values), 0, i * artwork.height));
+    } else {
+      canvas = drawPage(current, values);
+    }
+    const blob = await imageBlob(canvas);
+    if (share && navigator.share && navigator.canShare) {
+      const files = [new File([blob], name, {type: "image/png"})];
+      if (navigator.canShare({files})) {
+        try {
+          await navigator.share({files, title: "これって変態？判定シート"});
+          return;
+        } catch (error) {
+          if (error.name === "AbortError") return;
+        }
+      }
+    }
+    download(blob, name);
+    notify(share ? "画像を保存しました。共有先に画像を添付できます。" : "PNG画像を保存しました。");
+  } catch {
+    notify("画像を作成できませんでした。ページ単位の保存をお試しください。");
+  }
+}
+element("save-page").onclick = () => exportImage();
+element("save-all").onclick = () => exportImage({all: true});
+element("share").onclick = () => exportImage({share: true});
+element("blank").onclick = () => exportImage({all: true, blank: true});
+render();
+</script>
+</body>
+</html>
