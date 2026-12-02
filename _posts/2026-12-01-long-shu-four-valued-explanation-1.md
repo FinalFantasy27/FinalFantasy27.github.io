@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "龙树的四句解释·一 | Nāgārjuna’s Tetralemma, Part I"
+title: "龙树的四句解释·一 | Nāgārjuna’s Tetralemma, I, Conventional Semantics vs Difference Semantics"
 date: 2026-12-01
 description: "Nāgārjuna’s Tetralemma, Part I."
 categories: logic
