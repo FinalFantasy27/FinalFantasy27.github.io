@@ -36,4 +36,3 @@ description: "健屋花那、猫又おかゆ、椎名唯華に着想を得た、
 
 - [これって浮気？判定シート（zerobeyondlogic）](https://zerobeyondlogic.github.io/uwaki-sheet/?lang=ja)
 - [これって浮気？判定シート（ikura1）](https://ikura1.github.io/uwaki-hantei/)
-
