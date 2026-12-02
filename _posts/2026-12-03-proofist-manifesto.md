@@ -177,6 +177,8 @@ _Quod erat creandum._
 
 ---
 
+<div style="height: 3rem;"></div>
+
 ## 证明主义宣言
 
 _Manifesto of Mathematics in the Age of Abundance_
@@ -348,6 +350,8 @@ _Quod erat demonstrandum._
 _Quod erat creandum._
 
 ---
+
+<div style="height: 3rem;"></div>
 
 ## 証明主義宣言
 
