@@ -5,6 +5,18 @@ date: 2026-12-02 16:00:00 +0800
 description: "证明作为一种艺术的宣言"
 ---
 
+<style>
+.post-content {
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
+
+.post-content h2,
+.post-content h3 {
+  margin-bottom: 1rem;
+}
+</style>
+
 ## The Proofist Manifesto
 
 _Manifesto of Mathematics in the Age of Abundance_
@@ -167,6 +179,8 @@ Q.E.D. will no longer mark only the resolution of a problem. It will mark the co
 
 **Now it can afford to be extravagant.**
 
+<div markdown="1" style="text-align: center; margin-top: 3rem;">
+
 **EX COPIA, LIBERTAS.**
 
 **EX LIBERTATE, ARS.**
@@ -174,6 +188,8 @@ Q.E.D. will no longer mark only the resolution of a problem. It will mark the co
 _Quod erat demonstrandum._
 
 _Quod erat creandum._
+
+</div>
 
 ---
 
@@ -341,6 +357,8 @@ Q.E.D. 不再仅仅标志着一个问题的解决，而标志着一件艺术作�
 
 **现在，它终于可以奢侈。**
 
+<div markdown="1" style="text-align: center; margin-top: 3rem;">
+
 **EX COPIA, LIBERTAS.**
 
 **EX LIBERTATE, ARS.**
@@ -348,6 +366,8 @@ Q.E.D. 不再仅仅标志着一个问题的解决，而标志着一件艺术作�
 _Quod erat demonstrandum._
 
 _Quod erat creandum._
+
+</div>
 
 ---
 
@@ -517,6 +537,8 @@ Q.E.D. はもはや、一つの問題の解決のみを告げるものではな�
 
 **いまや数学は、ようやく贅沢になれる。**
 
+<div markdown="1" style="text-align: center; margin-top: 3rem;">
+
 **EX COPIA, LIBERTAS.**
 
 **EX LIBERTATE, ARS.**
@@ -524,3 +546,5 @@ Q.E.D. はもはや、一つの問題の解決のみを告げるものではな�
 _Quod erat demonstrandum._
 
 _Quod erat creandum._
+
+</div>
