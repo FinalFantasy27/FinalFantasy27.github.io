@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "证明主义宣言 | The Proofist Manifesto | 証明主義宣言"
-date: 2026-12-03
+date: 2026-12-02 16:00:00 +0800
 description: "证明作为一种艺术的宣言"
 ---
 
