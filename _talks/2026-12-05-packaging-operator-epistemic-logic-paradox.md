@@ -2,7 +2,7 @@
 layout: page
 title: "A Packaging-Operator Perspective on Epistemic Logic and Paradox"
 date: 2026-12-05
-event: "“Logic, Truth, and Paradox” Young Scholars Workshop on AI-Based Cognitive Logic and Frontier Issues in Analytic Philosophy"
-location: "School of Philosophy and Social Development, South China Normal University (Shipai Campus), Humanities Building, second-floor conference room · 16:40–17:20"
+event: "Young Scholars Workshop on “Logic, Truth, and Paradox” and Research on Frontier Issues in AI-Based Cognitive Logic and Analytic Philosophy (「逻辑、真与悖论」暨基于人工智能的认知逻辑与分析哲学前沿问题研究青年学术工作坊)"
+location: "Center for Logic and Analytic Philosophy, South China Normal University"
 type: conference
 ---
