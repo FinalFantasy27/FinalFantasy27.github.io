@@ -25,4 +25,9 @@ nav_order: 2
     font-size: 0.9em;
     font-style: italic;
   }
+  #zeng2026dangerousdigraphs::after {
+    content: " [arXiv preprint]";
+    font-size: 0.9em;
+    font-style: italic;
+  }
 </style>
