@@ -1,6 +1,6 @@
 ---
 layout: page
-title: games
+title: '<img src="/assets/img/quine-bond-icon.svg" alt="Games" title="Games" width="30" height="24" style="vertical-align: middle;">'
 permalink: /games/
 nav: true
 nav_order: 8
@@ -11,18 +11,19 @@ description: Interactive games and projects.
   <article class="game-entry">
     <h2><a href="/infrastructure-comparison.html">大国的基础设施如何比较：复杂国土基础设施规模化兑现指数研究与排名</a></h2>
     <p class="game-meta">上线日期：2026年12月31日</p>
-    <p>围绕复杂国土基础设施的规模化兑现指数进行比较与排名。</p>
   </article>
 
   <article class="game-entry">
     <h2><a href="/reversal-v0.9.html">逆转奏章 · 渡江疑报</a></h2>
     <p class="game-meta">上线日期：2026年12月24日</p>
-    <p>扮演乾隆皇帝，核对刘藻前后奏折中的疑点，并决定如何处置。</p>
   </article>
 
   <article class="game-entry">
-    <h2><a href="/ame-water-garden-v3.html">水龙头与波纹</a></h2>
-    <p class="game-meta">上线日期：2026年12月16日 · <a href="/blog/2026/water-garden/">Blog Post</a></p>
+    <h2>
+      <a href="/ame-water-garden-v3.html">水龙头与波纹</a>
+      <span class="game-post-link">· <a href="/blog/2026/water-garden/">Blog Post</a></span>
+    </h2>
+    <p class="game-meta">上线日期：2026年12月16日</p>
     <div class="game-description">
       调整水龙头来创造属于自己的波纹和水花，<br>
       消耗时光和解压吧，<br>
@@ -32,15 +33,21 @@ description: Interactive games and projects.
   </article>
 
   <article class="game-entry">
-    <h2><a href="/hentai-sheet.html">これって変態？判定シート</a></h2>
-    <p class="game-meta">上线日期：2026年12月2日 · <a href="/blog/2026/korette-hentai-hantei-sheet/">Blog Post</a></p>
-    <p>健屋花那、猫又おかゆ和椎名唯華启发的全40题三选一判定表。</p>
+    <h2>
+      <a class="hentai-title" href="/hentai-sheet.html">これって変態？判定シート</a>
+      <span class="game-post-link">· <a href="/blog/2026/korette-hentai-hantei-sheet/">Blog Post</a></span>
+    </h2>
+    <p class="game-meta">上线日期：2026年12月2日</p>
+    <p>健屋花那、猫又おかゆ、椎名唯華に着想を得た、全40問の三択式チェックシート。</p>
   </article>
 
   <article class="game-entry">
-    <h2><a href="/quine-bond-notation.html">Quine bond notation</a></h2>
-    <p class="game-meta">上线日期：2026年10月30日 · <a href="/blog/2026/quine-bond-notation/">Blog Post</a></p>
-    <p>交互式探索 Quine 连线记法，观察一阶逻辑公式中的量词绑定关系。</p>
+    <h2>
+      <a href="/quine-bond-notation.html">Quine bond notation</a>
+      <span class="game-post-link">· <a href="/blog/2026/quine-bond-notation/">Blog Post</a></span>
+    </h2>
+    <p class="game-meta">上线日期：2026年10月30日</p>
+    <p>用蒯因连线记法制作表情包或颜文字吧！</p>
   </article>
 </div>
 
@@ -61,6 +68,23 @@ description: Interactive games and projects.
   .game-entry h2 {
     margin: 0 0 0.35rem;
     font-size: 1.2rem;
+  }
+
+  .games-list a {
+    color: #2457c5 !important;
+    text-decoration: underline #2457c5 !important;
+    text-underline-offset: 0.15em;
+  }
+
+  .games-list .hentai-title {
+    color: #ff2ba6 !important;
+    text-decoration-color: #ff2ba6 !important;
+  }
+
+  .game-post-link {
+    font-size: 0.9em;
+    font-weight: 400;
+    white-space: nowrap;
   }
 
   .game-meta {
