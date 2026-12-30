@@ -6,8 +6,7 @@ nav: true
 nav_order: 8
 ---
 
-<h1 class="games-page-title">Games</h1>
-<p class="games-page-intro">Interactive games and projects.</p>
+<p class="games-page-intro">Interactive games and projects</p>
 
 <div class="games-list">
   <article class="game-entry">
@@ -49,16 +48,14 @@ nav_order: 8
       <span class="game-post-link">· <a href="/blog/2026/quine-bond-notation/">Blog Post</a></span>
     </h2>
     <p class="game-meta">上线日期：2026年10月30日</p>
-    <p>用蒯因连线记法制作表情包或颜文字吧！</p>
-    <img src="{{ '/assets/img/blog/quine-kaomoji-examples.png' | relative_url }}" alt="两种使用蒯因连线记法制作的表情和颜文字" class="game-example-image">
+    <p>
+      用蒯因连线记法制作表情包或颜文字吧！
+      <img src="{{ '/assets/img/blog/quine-kaomoji-examples.png' | relative_url }}" alt="两种使用蒯因连线记法制作的表情和颜文字" class="game-example-image">
+    </p>
   </article>
 </div>
 
 <style>
-  .games-page-title {
-    margin-bottom: 0.2rem;
-  }
-
   .games-page-intro {
     margin: 0 0 1.5rem;
     font-size: 1.2rem;
@@ -119,9 +116,10 @@ nav_order: 8
   }
 
   .game-example-image {
-    display: block;
-    width: min(100%, 220px);
+    display: inline-block;
+    width: min(100%, 96px);
     height: auto;
-    margin-top: 1rem;
+    margin-left: 0.5rem;
+    vertical-align: middle;
   }
 </style>
