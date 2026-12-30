@@ -87,7 +87,7 @@ latest_posts:
     margin: 0.4rem 0;
   }
 
-  .games-post-link {
+  .game-post-link {
     display: inline-block;
     margin-left: 0.45rem;
     font-size: 0.82rem;
