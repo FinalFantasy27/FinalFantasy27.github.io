@@ -1,0 +1,490 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>大国的基础设施如何比较</title>
+<meta name="description" content="一篇可复算的交互论文。围绕高速铁路、互联网与物流，比较24国基础设施，检验中国位居第一的条件。">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#e9eaec,#141517);
+  --ink:light-dark(#111214,#e9eaec);
+  --ink2:light-dark(#43464d,#c2c4ca);
+  --muted:light-dark(#6a6d75,#9a9da5);
+  --panel:light-dark(#fcfcfb,#1a1a19);
+  --panel2:light-dark(#f3f4f5,#202122);
+  --line:light-dark(rgba(17,18,20,.12),rgba(255,255,255,.12));
+  --grid:light-dark(#e1e0d9,#2c2c2a);
+  --axis:light-dark(#c3c2b7,#4a4a46);
+  --accent:light-dark(#ff4f00,#ff6a2b);
+  --pos:light-dark(#2a78d6,#3987e5);
+  --neg:light-dark(#e34948,#e66767);
+  --c-LP:light-dark(#2a78d6,#3987e5);
+  --c-AD:light-dark(#eb6834,#d95926);
+  --c-AT:light-dark(#1baf7a,#199e70);
+  --c-DL:light-dark(#eda100,#c98500);
+  --c-CO:light-dark(#e87ba4,#d55181);
+  --c-GD:light-dark(#008300,#0ca30c);
+  --c-HY:light-dark(#898781,#898781);
+  --sans:"Geist","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC",system-ui,sans-serif;
+  --r:14px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.85 var(--sans);overflow-x:clip;font-feature-settings:"tnum" 0}
+a{color:inherit;text-decoration-color:var(--accent);text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.muted{color:var(--muted)}
+b,strong{font-weight:600}
+
+.hero{padding:clamp(28px,4vw,56px) max(4vw,16px) 8px}
+.hero-head{max-width:1120px;margin:0 auto 18px}
+.kicker{margin:0 0 10px;color:var(--muted);font-size:14px}
+h1{font-size:clamp(32px,6.4vw,54px);line-height:1.08;margin:0;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+.sub{font-size:clamp(17px,2.2vw,21px);line-height:1.5;margin:12px 0 6px;color:var(--ink2);text-wrap:balance}
+.en{font-size:14px;line-height:1.5;margin:0 0 6px;color:var(--muted);max-width:820px}
+.byline{font-size:14px;margin:8px 0 0;color:var(--ink2)}
+.hero-fig{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:0;padding:0;overflow:hidden}
+.r3-stage{position:relative;height:clamp(440px,68vh,620px);background:var(--panel);border-right:1px solid var(--line);touch-action:none}
+.r3-stage canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab}
+.r3-stage canvas:active{cursor:grabbing}
+.r3-year{position:absolute;left:16px;top:12px;font:600 15px/1.2 var(--sans);font-variant-numeric:tabular-nums;color:var(--ink2);pointer-events:none}
+.r3-hint{position:absolute;right:14px;top:12px;font-size:12.5px;color:var(--muted);pointer-events:none;text-align:right}
+.r3-panel{padding:16px 18px 18px;display:flex;flex-direction:column;gap:14px;background:var(--panel2)}
+.r3-big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.r3-big .lbl{font-size:14px;color:var(--ink2)}
+.r3-incl{font:700 clamp(34px,4.4vw,44px)/1 var(--sans);font-variant-numeric:tabular-nums}
+.r3-delta{font-size:13px}
+.r3-bars{display:grid;gap:5px;margin-top:10px}
+.r3-bar{display:grid;grid-template-columns:7.6em minmax(0,1fr) 3em;align-items:center;gap:8px;font-size:13px;line-height:1.3;cursor:pointer;border-radius:6px;padding:1px 2px}
+.r3-bar:hover{background:var(--line)}
+.r3-bar[aria-pressed=true]{outline:1px solid var(--ink2)}
+.r3-bar .nm{display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r3-bar .tr{height:10px;background:var(--line);border-radius:3px;overflow:hidden}
+.r3-bar .tr i{display:block;height:100%;width:var(--w);background:var(--c);border-radius:0 3px 3px 0;transition:width .35s}
+.r3-bar .pc{text-align:right;font-variant-numeric:tabular-nums}
+.r3-time{display:flex;align-items:center;gap:10px}
+.r3-time input{flex:1}
+.r3-levers{grid-column:1/-1;border-top:1px solid var(--line);padding:10px 18px 14px;background:var(--panel2)}
+.r3-levers summary{cursor:pointer;font-size:14px;font-weight:600;padding:6px 0;list-style-position:inside;min-height:32px}
+.r3-levers .sliders{margin-top:6px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:2px 28px}
+
+.toc{position:relative;display:flex;gap:4px;padding:10px max(4vw,16px);margin-top:22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg);white-space:nowrap;overflow-x:auto;scrollbar-width:thin;z-index:5}
+.toc a{flex:none;font-size:14px;line-height:1.4;text-decoration:none;padding:6px 10px;border-radius:8px;color:var(--ink2)}
+.toc a:hover,.toc a.on{background:var(--panel);color:var(--ink)}
+.toc a b{font-weight:600;margin-right:2px;font-variant-numeric:tabular-nums}
+@media(min-width:900px){.toc{position:sticky;top:0}}
+
+.article{padding:8px max(4vw,16px) 40px}
+.article>*{max-width:720px;margin-left:auto;margin-right:auto}
+.article>figure,.article>.scroll,.article>.tbl-legend,.article>.fig{max-width:1120px}
+h2{font-size:clamp(25px,3.2vw,32px);line-height:1.2;margin:2.2em auto .7em;font-weight:700;text-wrap:balance}
+h3{font-size:20px;line-height:1.35;margin:1.8em auto .5em;font-weight:600}
+p{margin:.85em auto}
+ul,ol{padding-left:1.4em}
+li{margin:.3em 0}
+.cite{color:var(--ink2);font-size:.92em;white-space:normal}
+.cite a{text-decoration:none;border-bottom:1px dotted var(--muted)}
+.cite a:hover{border-bottom-color:var(--accent)}
+.math-i svg{display:inline-block;max-width:100%}
+.mi{font-family:"Times New Roman","STIX Two Text","Noto Serif",serif;font-size:1.06em;white-space:nowrap}
+.mi i{font-style:italic;padding-right:.04em}
+.mi sub,.mi sup{font-size:.72em;line-height:0}
+.math-d{overflow-x:auto;overflow-y:hidden;margin:1.1em auto;text-align:center;padding:4px 0}
+.math-d svg{max-width:none}
+.thm{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px 18px;margin:1.4em auto}
+.thm-h{font-weight:700;margin-bottom:4px}
+.thm-thm .thm-h::before,.thm-prop .thm-h::before,.thm-cor .thm-h::before,.thm-def .thm-h::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ink);margin-right:8px;vertical-align:2px}
+.thm-def .thm-h::before{background:transparent;border:1.5px solid var(--ink)}
+.thm p:first-of-type{margin-top:.2em}.thm p:last-child{margin-bottom:.2em}
+.proof{margin:-.6em auto 1.4em;padding:0 18px;border-left:1px solid var(--line)}
+.proof summary{cursor:pointer;color:var(--ink2);font-size:15px;padding:6px 0;width:max-content}
+.proof[open] summary{color:var(--ink)}
+.note{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px 18px;margin:1.6em auto;font-size:16px}
+.note-h{font-weight:700}
+.note p{margin:.4em 0}
+
+.scroll{overflow-x:auto}
+.tbl{border-collapse:collapse;width:100%;font-size:14px;line-height:1.5;background:var(--panel);border-radius:var(--r);overflow:hidden}
+.tbl caption{caption-side:top;text-align:left;font-size:14px;color:var(--ink2);padding:0 2px 8px;line-height:1.5}
+.tbl th,.tbl td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+.tbl thead th{font-weight:600;color:var(--ink2);background:var(--panel2);white-space:nowrap}
+.tbl tbody tr:last-child td,.tbl tbody tr:last-child th{border-bottom:0}
+.tbl .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl th[scope=row]{font-weight:500;white-space:nowrap}
+.tbl .strong{font-weight:700}
+.tbl th[scope=row] .muted{display:block;font-size:12.5px;font-weight:400}
+.sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.sw-LP{--c:var(--c-LP)}.sw-AD{--c:var(--c-AD)}.sw-AT{--c:var(--c-AT)}.sw-DL{--c:var(--c-DL)}.sw-CO{--c:var(--c-CO)}.sw-GD{--c:var(--c-GD)}.sw-HY{--c:var(--c-HY)}
+.tbl-atl td{text-align:center;font-weight:600;white-space:nowrap}
+.tbl-atl .tv-t{color:var(--ink)}
+.tbl-atl .tv-f{color:var(--muted);font-weight:400}
+.tbl-atl thead th{text-align:center;vertical-align:bottom}
+.f-id,.f-tx,.f-at{display:block}
+.f-id{font-weight:700}.f-tx{font-weight:400;font-size:12.5px;color:var(--ink)}.f-at{font-weight:400;font-size:12px;color:var(--muted)}
+.tbl-legend{font-size:13px;color:var(--ink2);display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:8px}
+.prcc{position:relative;min-width:6.5em}
+.prcc .bar{position:absolute;top:50%;height:8px;margin-top:-4px;width:calc(var(--w) * .45);border-radius:2px;opacity:.85}
+.prcc .bar.pos{left:50%;background:var(--pos);border-radius:0 3px 3px 0}
+.prcc .bar.neg{right:50%;background:var(--neg);border-radius:3px 0 0 3px}
+.prcc .v{position:relative;background:var(--panel);padding:0 3px;border-radius:3px}
+.tbl-prcc td.prcc{text-align:center}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;white-space:normal;color:var(--muted)}.stack td:empty{display:none}.stack tbody tr:last-child{border-bottom:0}.tbl.stack{padding:0 12px}}
+
+.fig{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:2em auto}
+.fig-cap{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 12px;font-size:16px;line-height:1.4}
+.fig-n{font-weight:700;font-variant-numeric:tabular-nums}
+.fig-t{font-weight:600}
+.tag{font-size:12px;line-height:1;padding:4px 7px;border:1px solid var(--accent);color:var(--ink);border-radius:20px}
+.fig-note,.fig-foot{font-size:13.5px;line-height:1.65;color:var(--ink2);margin:12px 0 0}
+.fig-foot{grid-column:1/-1;padding:12px 16px;border-top:1px solid var(--line);margin:0}
+.chart{position:relative;min-height:300px}
+.chart>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--panel);font-size:12.5px;line-height:1.45;padding:6px 9px;border-radius:8px;opacity:0;transition:opacity .12s;z-index:4;max-width:240px;white-space:normal}
+.tip.on{opacity:1}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--ink2);margin-top:8px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;background:var(--c)}
+.legend i.dot{width:10px;height:10px;border-radius:50%}
+.legend i.sq{width:10px;height:10px;border-radius:2px}
+.legend i.dash{background:repeating-linear-gradient(90deg,var(--c) 0 4px,transparent 4px 7px)}
+
+.ctl-group{display:grid;gap:6px}
+.ctl-h{font-size:13px;color:var(--ink2);font-weight:600}
+.chips,.seg{display:flex;flex-wrap:wrap;gap:6px}
+.chip,.seg button{font:500 14px/1.2 var(--sans);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:20px;padding:9px 12px;min-height:38px;cursor:pointer}
+.chip:hover,.seg button:hover{border-color:var(--ink2)}
+.chip[aria-pressed=true],.seg button[aria-pressed=true]{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+.seg{gap:0;border:1px solid var(--line);border-radius:10px;padding:3px;width:max-content;max-width:100%}
+.seg button{border:0;border-radius:8px;padding:8px 12px}
+.btn{font:600 14px/1 var(--sans);color:var(--panel);background:var(--ink);border:0;border-radius:10px;padding:11px 14px;min-height:44px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.5}
+.sliders{display:grid;gap:4px}
+.sl{display:grid;gap:2px;padding:4px 0}
+.sl-top{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;line-height:1.35}
+.sl-l{color:var(--ink2)}
+.sl-v{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:30px;background:transparent;margin:0;--p:50%}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--ink) var(--p),var(--line) var(--p))}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:var(--line)}
+input[type=range]::-moz-range-progress{height:4px;border-radius:2px;background:var(--ink)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--panel);border:2px solid var(--accent);margin-top:-9px;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--panel);border:2px solid var(--accent)}
+.refs{margin-top:3em}
+.refs-note{font-size:14px;color:var(--ink2)}
+.refs-list{list-style:none;padding:0;margin:1em auto;font-size:15px;line-height:1.65}
+.refs-list li{padding-left:2em;text-indent:-2em;margin:0 0 .7em;overflow-wrap:anywhere}
+.refs-list li:target{background:var(--panel);border-radius:8px}
+.refs-list a{color:var(--ink2)}
+.foot{padding:24px max(4vw,16px) 48px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted);text-align:center}
+.foot p{margin:.3em 0}
+body{font-variant-numeric:tabular-nums}
+.hero-fig.fig{margin:0 auto;padding:0}
+.r3-stage{height:auto;min-height:510px;display:flex;flex-direction:column;touch-action:auto}
+#plot{flex:1;min-height:370px;position:relative;touch-action:pan-y;cursor:grab}
+#plot svg{position:absolute;inset:0;width:100%;height:100%;user-select:none}
+#plot text,.chart text{font-family:var(--sans);pointer-events:none}
+#plot g[data-c]{cursor:pointer}
+#plot g[data-c]:focus{outline:none}
+#plot g[data-c]:focus circle,#plot g[data-c]:hover circle{stroke:var(--ink);stroke-width:2}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}
+.stageTop{padding:14px 16px 0;font-size:14px}
+.stageEnd{padding:0 16px 14px;font-size:13px;color:var(--ink2)}
+.stageEnd .legend{margin:0 0 6px}
+.r3-panel{gap:15px;justify-content:space-between;padding:22px}
+.r3-bar{grid-template-columns:6.4em 1fr 3.2em;font-size:14px;padding:4px;border:0;background:none;color:inherit;text-align:left;font-family:inherit}
+.r3-bar .nm{gap:6px}.r3-bar .tr{height:10px}.r3-bars{gap:4px}
+.r3-big{gap:10px}.r3-incl{letter-spacing:-.035em}
+.ctl-h,.sl-top{font-size:14px}
+.seg button{padding:7px 10px;min-height:32px}
+select,input[type=search]{font:500 14px var(--sans);color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 12px;max-width:100%}
+select{appearance:none;padding-right:30px;background-image:linear-gradient(45deg,transparent 49%,var(--ink2) 50%),linear-gradient(135deg,var(--ink2) 50%,transparent 51%);background-position:calc(100% - 15px) 51%,calc(100% - 10px) 51%;background-repeat:no-repeat;background-size:5px 5px}
+.toc{justify-content:safe center}
+.toc a{padding-inline:9px}
+.eq{font:1.22em/1.8 "Cambria Math","Times New Roman",serif;text-align:center;padding:5px 0;overflow-x:auto}
+.eq sup,.eq sub{font-size:.72em;line-height:0}
+.thm .eq,.proof .eq{font-size:1.12em}
+.dual{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.chart{min-height:260px}
+figure .fig-note{font-size:14px}
+.fig .row,.controls{font-size:14px}
+.controls{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.comp{display:grid;grid-template-columns:8em 4em 1fr 4em;align-items:center;gap:10px;font-size:15px;margin:16px 0}
+.comp .track{height:24px;position:relative;background:var(--panel2);border-radius:4px}
+.track i{position:absolute;left:0;height:10px;top:1px;border-radius:2px}.track i+i{top:13px}
+.tbl td,.tbl th{font-variant-numeric:tabular-nums}
+.tbl button{font:inherit;background:none;border:0;color:inherit;padding:0;cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:4px}
+.tbl tbody tr:hover,.tbl tbody tr.sel{background:color-mix(in srgb,var(--pos) 9%,var(--panel))}
+#ranks{margin-top:14px}#ranks td{white-space:nowrap}
+#ranks th:not(:nth-child(2)),#ranks td:not(:nth-child(2)){text-align:right}
+#ranks td:nth-child(3){background:linear-gradient(90deg,color-mix(in srgb,var(--pos) 16%,transparent) var(--w),transparent var(--w));font-weight:600}
+#ranks .tbl th{padding-block:13px}
+#grid{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px;margin:14px 0}
+#grid button{background:var(--panel2);border-radius:6px;color:inherit;border:1px solid var(--line);font:14px/1.7 var(--sans);padding:10px 0;cursor:pointer}
+#grid button[aria-pressed=true]{outline:2px solid var(--accent)}
+#grid b{display:block}
+details>summary{cursor:pointer}
+#cases{max-height:275px}
+#cases button,.plain{font:500 14px var(--sans);cursor:pointer;background:transparent;color:inherit;border:0;text-decoration:underline;text-underline-offset:4px}
+#cases button{display:block;padding:9px 0;text-align:left}
+#evidence{border-top:1px solid var(--line);margin-top:18px;padding-top:15px}
+#sliders{margin-block:12px}
+#pairnote,#result,#selection{font-variant-numeric:tabular-nums}
+aside,.fig{line-height:1.65}
+#selection{min-height:26px;color:var(--ink)}
+.r3-delta{font-size:14px}
+.chart svg{overflow:hidden}
+@media(max-width:960px){.hero-fig,.dual{grid-template-columns:1fr}.r3-stage{border-right:0;border-bottom:1px solid var(--line);min-height:480px}.r3-panel{padding:16px}.r3-bars{grid-template-columns:1fr 1fr;gap:5px 24px}.r3-bar{grid-template-columns:5em 1fr 3em}#grid{grid-template-columns:repeat(6,1fr)}}
+@media(max-width:620px){body{font-size:16px}.sub{text-wrap:pretty}.hero{padding-top:24px}h1{font-size:clamp(26px,7.5vw,34px)}.r3-stage{min-height:425px}.stageTop{padding:12px 10px 0}.stageEnd{padding:0 10px 10px}#plot{min-height:315px}.r3-bars{grid-template-columns:1fr}.r3-bar{grid-template-columns:6.3em 1fr 3em}.r3-panel{gap:12px}.fig{padding:12px}.comp{font-size:13px;grid-template-columns:5em 3em 1fr 3em;gap:4px}.r3-hint{display:none}.r3-big{gap:8px}.eq{font-size:1.07em}.r3-levers{padding-inline:12px}.chip{padding-inline:10px}.tbl th,.tbl td{padding:7px}.r3-delta{font-size:13px}#grid button{font-size:13px}#selection{font-size:12px}.r3-levers summary{font-size:14px}}
+@media print{.toc,.chip,.seg,.btn,input,.plain,details.r3-levers,.tip{display:none!important}:root{color-scheme:light}body{background:white;font-size:11pt}.fig,.thm{break-inside:avoid}.hero-fig{display:block}.r3-stage{height:460px}.r3-panel{display:none}h2,h3{break-after:avoid}.scroll{overflow:visible}.tbl{font-size:9pt}.tbl td,.tbl th{padding:4px}*{print-color-adjust:exact}}
+</style></head><body>
+<header class="hero" id="top">
+<div class="hero-head"><p class="kicker">工作论文 v1.0 · 2026 年 12 月 · 附可复算的 24 国数据</p>
+<h1>大国的基础设施如何比较</h1>
+<p class="sub">人口、国土与地形约束下的高速铁路、数字网络和物流体系</p>
+<p class="en" lang="en">Comparing Infrastructure across Countries of Unequal Size and Terrain</p>
+<p class="byline">跨国比较研究 · 数据期 2021—2025 年 · 交互版</p></div>
+<figure class="fig hero-fig">
+<div class="r3-stage"><div class="row stageTop"><b>24 国的相对位置</b><div class="seg" id="views"><button aria-pressed="true">三维</button><button aria-pressed="false">平面</button></div></div>
+<div id="plot" aria-label="按住左右拖动旋转，点选国家"><svg role="group" aria-label="成果、难度与总分"></svg><div class="tip" id="tip"></div></div>
+<div class="stageEnd"><div id="selection"></div><div class="row"><div class="legend" id="key"></div><button class="plain" id="orient">恢复视角</button></div><div id="hint">左右拖动旋转 · 点选国家查看读数</div></div></div>
+<aside class="r3-panel"><div><div class="r3-big"><select aria-label="观察国家" id="focus"></select><b class="r3-incl" id="score"></b><span class="r3-delta" aria-live="polite" id="place"></span></div><div id="leaders" class="r3-bars"></div></div>
+<div class="ctl-group"><div class="ctl-h">评价方案</div><div class="chips" id="scenes"></div></div>
+<label class="sl"><span class="sl-top"><span>难度权重 λ</span><b id="lambdaLabel"></b></span><input type="range" min="0" max="150" step="1" value="100" id="lambda"></label>
+<div class="row"><a href="#ranking">查看全部排名</a><button class="plain" id="reset">恢复基准</button></div></aside>
+<details class="r3-levers" id="tune"><summary>调整五项权重与高铁计分下限</summary><div class="sliders" id="sliders"></div><p class="fig-note">前五项按相对份数分配，括号内为换算后的权重。至少保留一项。下限只参与高铁里程的换算。</p></details>
+<figcaption class="fig-foot"><b>图 1</b>　各国的成果、难度与得分。底面两轴为成果 A 和难度 D，竖线的高度为总分 S。右侧列出前六名。平面视图中的曲线连接得分相同的位置。图 1、图 3 和表 2 共用同一组参数，正文报告基准结果。</figcaption></figure></header>
+<nav class="toc" aria-label="目录"><a href="#abstract">摘要</a><a href="#intro">1 引言</a><a href="#lit">2 文献</a><a href="#gap">3 地区缺口</a><a href="#model">4 指数与公理</a><a href="#compare">5 国家比较</a><a href="#ranking">6 排名</a><a href="#audit">7 稳健性</a><a href="#end">8 结论</a><a href="#data">附录</a><a href="#refs">参考文献</a></nav>
+<main class="article">
+<h2 id="abstract">摘要</h2>
+<p>一条铁路修到县城，算不算已经修到了当地人身边？对住在车站附近的人和还要坐两小时汽车的人，答案大概不同。把同一个问题移到国家之间，困难又多了一层。若两国都有九成人能上网，其中一国要接入的人口相当于另一国的二十倍，两国的成就是否相同？本文把居民获得的服务、网络已经达到的规模和建设所面对的条件分开讨论。我们从地区服务缺口出发，给出一组刻画几何平均的公理，用 24 国的公开数据试算，并求出中国在一组连续权重范围内保持第一的条件。</p>
+<p>基准方案下，中国得 90.62 分，美国得 76.14 分，日本得 73.38 分。把难度权重降到零，中国仍居首位。再把服务规模和高铁的权重各降到 5%，韩国可以超过中国。这个例子让我们把最初的问题说得更精确一些。<strong>对哪一种基础设施成就，中国第一的判断经得起评价尺度的变化？</strong></p>
+<p class="muted">关键词　基础设施可达性　服务缺口　公理化测度　地形起伏　排序稳健性</p>
+<h2 id="intro">1　引言</h2>
+<p>据国家铁路局统计，截至 2025 年底，中国高铁网已覆盖 97.2% 的 50 万人口以上城市 <span class="cite">（<a href="#r1">国家铁路局，2026</a>）</span>。这句话有两个容易略过的地方。分母是达到人口门槛的城市。一座城市一旦纳入统计，无论有多少居民，都只计一次。</p>
+<p>设有十座这样的城市，其中九座各有五十万人，另一座有五百万人。若高铁恰好通到九座较小的城市，按城市数算覆盖率为 90%，按通车城市的居民数算只有 450/950，约为 47.4%。即使每座城市都有车站，我们对居民从家到站要花多长时间仍然一无所知。</p>
+<p>反过来看，只问普通人到站有多远，又会遗漏修建一张大网所要完成的工作。新加坡的乘客无须乘坐国内高铁跨越数千公里。中国的乘客有这种需要。若给两国各打一分，这一分究竟记录了谁的经验？本文保留两种观察单位。第 3 节的单位是人，第 4 节以后的实证单位是国家。前者说明还需要搜集什么，后者说明已有数据能回答什么。</p>
+<h2 id="lit">2　从贫困测度到公共服务</h2>
+<h3>2.1　门槛以下的人</h3>
+<p>森在 1976 年提出，贫困人口所占的比例无法告诉我们穷人离贫困线有多远，也无法告诉我们穷人之间的收入怎样分配 <span class="cite">（<a href="#r2">Sen，1976</a>）</span>。把收入换成服务，这个问题仍在。两个县都可能有一成人口得不到合格的网络服务，一个县的信号偶尔中断，另一个县的村庄终年没有信号。</p>
+<p>本文沿用森从公理出发的办法。具体的缺口函数采用 Foster、Greer 和 Thorbecke 的平方形式，以便从县逐级加总到省和全国 <span class="cite">（<a href="#r3">FGT，1984</a>）</span>。若还要问交通不便与通信不足是否落在同一批人身上，就需要能辨认同一个人的多项记录。Alkire 和 Foster 的双重门槛法为这个问题提供了一个起点 <span class="cite">（<a href="#r4">Alkire &amp; Foster，2011</a>）</span>。</p>
+<h3>2.2　从家门口到港口</h3>
+<p>世界银行的农村可达性指数统计有多少农村人口住在全天候道路两公里以内。物流绩效指数（LPI）则请物流从业者评价一国贸易和运输设施等条件 <span class="cite">（<a href="#r5">世界银行，农村可达性</a>，<a href="#r6">LPI，2023</a>）</span>。一个包裹可以在大港口迅速转运，却在最后几十公里走上两天。这两个指标各自捕捉了旅程的一段。</p>
+<p>联合国开发计划署用几何平均合并健康、教育和收入三个维度 <span class="cite">（<a href="#r7">UNDP</a>）</span>。我们也采用几何平均。这里有必要交代它隐含的取舍。若把某项成绩从 0.2 提高到 0.4，同样的权重下，它对总分的倍数影响应当和从 0.4 提高到 0.8 一样大。接受这一点，再加上第 4 节的条件，聚合函数的形式便可以推导出来。</p>
+<h2 id="gap">3　离达标还有多远</h2>
+<div class="thm thm-def"><div class="thm-h">定义 1　服务缺口</div><p>在同一项服务上，令第 i 组人口占比为 pᵢ &gt; 0，各组占比之和为 1。组内每人获得相同的服务量 yᵢ ≥ 0，数值越大越好。令 z &gt; 0 为达标值，定义</p>
+<div class="eq">gᵢ = max{0, 1 − yᵢ/z}，　P = ∑ᵢ pᵢgᵢ²，　x = 1 − P。</div></div>
+<p>例如，把某项服务一天可用的小时数作为 y，要求每天可用 20 小时。一个只能用 12 小时的人，缺口是 0.4，平方缺口是 0.16。一天能用 21 小时的人缺口为零，多出的一小时无法补给前一个人。</p>
+<div class="thm thm-prop"><div class="thm-h">命题 1　分组与转移</div><p>平方缺口可以按人口占比逐级加总。若两组均未达标，将一部分服务从缺口较小的一组转给缺口较大的一组，保持服务总量不变且不颠倒两组的次序，P 将下降。</p></div>
+<details class="proof"><summary>证明（含人口不等的情形）</summary>
+<p>将各组划入互不重叠且覆盖全体的地区 r。记 πᵣ = ∑<sub>i∈r</sub> pᵢ。地区内各组人口占比为 pᵢ/πᵣ。由定义 1，</p>
+<div class="eq">∑ᵣ πᵣPᵣ = ∑ᵣ πᵣ ∑<sub>i∈r</sub> (pᵢ/πᵣ)gᵢ² = ∑ᵢ pᵢgᵢ² = P。</div>
+<p>交换组名只改变加项次序。把每一组复制 k 次，每份权重变成 pᵢ/k，合计仍为 pᵢ。对已达标的人，缺口恒为零。若正缺口 gᵢ 缩小 δ，且 0 &lt; δ ≤ gᵢ，则 P 的变化为 pᵢδ(δ − 2gᵢ) &lt; 0。</p>
+<p>令两组占比为 p、q，缺口为 a &gt; b &gt; 0。以全体人口数乘 z 为一个单位，转移量为 t。两组新缺口分别为 a − t/p 和 b + t/q，因为 p(t/p) = q(t/q) = t。次序不变要求 0 &lt; t ≤ (a − b)/(1/p + 1/q)。此时两个新缺口都在 [b,a] 内。将新值代入定义 1 并展开平方，</p>
+<div class="eq">ΔP = −2t(a − b) + t²(1/p + 1/q) ≤ −t(a − b) &lt; 0。</div>
+<p>因此 x 上升。若直接给两组缺口各加减相同的数，人口占比不等时服务总量就变了。∎</p></details>
+<figure class="fig"><figcaption class="fig-cap"><b>图 2</b><b>同一笔服务，怎样分给两地</b><span class="tag">交互图</span></figcaption>
+<div class="dual"><div id="transfer"></div><div><label class="sl"><span class="sl-top">甲地人口占比<b id="pp"></b></span><input type="range" id="pop" min="10" max="90" value="30"></label><label class="sl"><span class="sl-top">向甲地转移的进度<b id="tt"></b></span><input id="move" type="range" min="0" max="100" value="50"></label><p id="result" class="fig-note" aria-live="polite"></p></div></div>
+<p class="fig-note">两地起初的服务缺口为 0.8 和 0.2。进度达到 100% 时两地缺口相同。图中使用假设数据，人口占比给定后，转移前后的平均缺口相等。</p></figure>
+<p>这还说明了全国平均数的限度。令 μ = ∑ᵢ pᵢgᵢ。展开 ∑ᵢ pᵢ(gᵢ − μ)²，得到 P − 2μ² + μ² = P − μ²。平方项均非负，所以 P ≥ μ²，只有各组缺口相同时等号才成立。若两地人口各半，缺口为 0.8 和 0.2，P 为 0.34。将平均缺口 0.5 平方，只得到 0.25。</p>
+<p>下文的 24 国数据没有收录这样的地区分布。若只有“接入”和“未接入”两种状态，g 只取 0 和 1，因 g² = g，x 恰好等于接入率。这个等式不能推广到各国的网速中位数或铁路里程。</p>
+<h2 id="model">4　国家之间怎样比较</h2>
+<h3>4.1　指标的构造</h3>
+<p>对每个国家，先将观测量换算为大于 0 且不超过 1 的数。令 C(u) = min{1, max{0.001, u}}，令 L(v, b) = C(ln(1 + v)/ln(1 + b))，其中 v ≥ 0，b &gt; 0。ln 表示自然对数。计算时，人数以人计，陆地面积以平方公里计，线路长度以公里计。令 G 表示一组正数的等权几何平均，即把 n 个数相乘后取 n 次方根。</p>
+<div class="scroll"><table class="tbl stack"><caption>表 1　复杂国土基础设施规模化兑现指数（TCIDI）的五个组成部分。最后一列为基准权重。</caption><thead><tr><th>分项</th><th>换算规则</th><th>权重</th></tr></thead><tbody>
+<tr><th>普惠覆盖 U</th><td>通电人口比例 e、上网人口比例 i、每百人固定宽带订阅数除以 50，分别用 C 换算后取 G。</td><td>25%</td></tr>
+<tr><th>数字性能 N</th><td>固定、移动下载速度中位数分别除以 250 和 200 Mbps，用 C 换算后取 G。</td><td>20%</td></tr>
+<tr><th>物流 B</th><td>LPI 设施、准时性各除以 5，班轮运输连通性指数除以 180，三项分别用 C 换算，再与 L(港口标准箱数, 3 亿) 取 G。</td><td>25%</td></tr>
+<tr><th>高速铁路 H</th><td>令 h 为运营里程。H = f + (1 − f) min{1, ln(1 + h)/ln(48001)}，基准下限 f = 0.05。</td><td>15%</td></tr>
+<tr><th>服务规模 M</th><td>令 n 为总人口。对 L(ne, 15 亿) 与 L(ni, 15 亿) 取 G。二者分别估计用电和上网的人数。</td><td>15%</td></tr>
+</tbody></table></div>
+<p>令 X = (U,N,B,H,M)，权重 wⱼ 非负且合计为 1，成果指数 A = ∏ⱼ Xⱼ<sup>wⱼ</sup>。权重为零表示略去这一项。难度指数 D 是下列四项的等权几何平均。</p>
+<div class="eq">D = G( L(n, 15 亿), L(面积, 1710 万), C(R/3), C(E/65) )。</div>
+<p>R 为按国土面积加权的地形起伏值，E 为《世界风险报告》的灾害暴露分项 <span class="cite">（<a href="#r8">Nunn &amp; Puga，2012</a>，<a href="#r9">WorldRiskReport，2025</a>）</span>。暴露还与人群居住在哪里有关。全国的地形均值也可能主要反映无人居住的山地。因此 D 表示这四个观察量在本文规则下的合成值，不能解释为每公里造价或治理工作量。</p>
+<div class="thm thm-def"><div class="thm-h">定义 2　总分</div><div class="eq">S = 100 A<sup>1−λ</sup> D<sup>λ</sup>，　0 ≤ λ ≤ 1/2。</div><p>基准取 λ = 1/3。图 1 的“临界检验”取 λ = 11/300，向右移动一格即为 12/300，恰好跨过第 7 节的临界值。若 A 乘以 t，得分乘以 t<sup>2/3</sup>。若只有 D 乘以 t，得分乘以 t<sup>1/3</sup>。两者对得分对数的影响之比为 2∶1。</p></div>
+<p>表 1 的换算常数和权重是研究者的选择。尤其是 48,000 公里的参照值就取自中国的记录。它并非跨国通用的工程标准。若没有高铁，将该项由 0.05 改为 0.20，保持其余输入和基准权重不变，得分将乘以 4<sup>0.15×2/3</sup>，约为 1.149。一个国家无需多修一公里，得分就能上升近 15%。读者可以在图 1 中改变这一下限。</p>
+<h3>4.2　哪些取舍可以从公理推出</h3>
+<p>令 F 把 m 个已经换算的正数合成一个数，定义域为 (0,1]ᵐ，值域为 (0,1]。我们要求三件事。</p>
+<ol><li><b>连续与单调。</b> 分项的微小变动只引起总值的微小变动。其余项相同时，任何一项提高，总值随之提高。</li>
+<li><b>共同尺度。</b> 所有分项都等于 t 时，F(t,…,t) = t。</li>
+<li><b>比例独立。</b> 把第 j 项乘以 t，所得总值与原总值之比只取决于 j 和 t，和原来各项的数值无关。这里 0 &lt; t ≤ 1。</li></ol>
+<div class="thm thm-thm"><div class="thm-h">定理 1　聚合函数的表征</div><p>F 满足上述三条公理，当且仅当存在唯一的一组正权重 w₁,…,wₘ，其和为 1，且对任意 x，</p><div class="eq">F(x) = ∏<sub>j=1</sub><sup>m</sup> xⱼ<sup>wⱼ</sup>。</div></div>
+<details class="proof"><summary>证明</summary>
+<p>从全为 1 的向量出发，仅将第 j 项换为 t，记此时的函数值为 fⱼ(t)。由共同尺度，F(1,…,1) = 1。由比例独立，在任何向量上把第 j 项乘以 t，总值都乘以 fⱼ(t)。从全为 1 的向量开始，依次把各项乘以 xⱼ，就有 F(x) = ∏ⱼ fⱼ(xⱼ)。</p>
+<p>对同一项先乘以 s 后乘以 t，和一次乘以 st 得到同一个向量，所以 fⱼ(st) = fⱼ(s)fⱼ(t)。令 h(u) = −ln fⱼ(exp(−u))，u ≥ 0。由于 exp(−u−v) = exp(−u) exp(−v)，取对数后 h(u+v) = h(u)+h(v)。</p>
+<p>令 wⱼ = h(1)。把 1/n 重复相加 n 次，可得 nh(1/n) = wⱼ。再重复相加 k 次，h(k/n) = kwⱼ/n，其中 k 为非负整数，n 为正整数。对任意 u ≥ 0，取 kₙ 为不超过 nu 的最大整数。由 0 ≤ u − kₙ/n &lt; 1/n，数列 kₙ/n 趋于 u。由于 fⱼ 连续且为正，h 连续，故 h(u) = wⱼu。</p>
+<p>令 u = −ln t，得 fⱼ(t) = t<sup>wⱼ</sup>。单调性意味着 fⱼ(exp(−1)) &lt; 1，所以 wⱼ &gt; 0。取 t = exp(−1) 代入共同尺度，得到 exp(−∑ⱼwⱼ) = exp(−1)，所以 ∑ⱼwⱼ = 1。每个 wⱼ 都等于 −ln fⱼ(exp(−1))，因此由 F 唯一确定。</p>
+<p>反过来，正指数幂在正数上连续且递增，其他因子均为正。所有项同为 t 时，乘积是 t 的一次幂。第 j 项乘 t 时，乘积与原值之比为 t<sup>wⱼ</sup>。三条公理都成立。∎</p></details>
+<p>唯一性针对给定的函数 F。若另要求交换任意两项后结果相同，那么只把其中一项改为 1/2，交换前后有 (1/2)<sup>wᵢ</sup> = (1/2)<sup>wⱼ</sup>，于是两项同权。表 1 没有对五项作这种要求。若读者愿意同等看待五项，可选择图 1 的“五项等权”。上限截断后的原始速度再增加，得分可以不变。定理中的单调性只适用于换算后的分项。</p>
+<h2 id="compare">5　同一张表上的不同经验</h2>
+<h3>5.1　中德之间</h3>
+<p>在截至 2025 年 8 月的三个月里，参与测速的中国固定网络下载速度中位数为 214.34 Mbps，德国为 98.33 Mbps。移动网络的两个数字是 164.94 和 70.54 <span class="cite">（<a href="#r10">Ookla，见 Digital 2026</a>）</span>。换一个问题，问跨境物流从业者对设施和准时性的评价，德国分别得 4.3 和 4.1 分，中国得 4.0 和 3.7 分。把班轮连通性和港口吞吐量也纳入后，合成物流项的次序又反过来。</p>
+<figure class="fig" id="pair"><figcaption class="fig-cap"><b>图 3</b><b>两国的分项得分与原始记录</b><span class="tag">交互图</span></figcaption>
+<div class="controls"><label><i class="sw" style="--c:var(--pos)"></i><select id="one" aria-label="甲国"></select></label><label><i class="sw" style="--c:var(--c-AT)"></i><select id="two" aria-label="乙国"></select></label><button class="chip" id="cnkr">中韩</button><button class="chip" id="cnus">中美</button><button class="chip" id="cnde">中德</button></div>
+<div id="bars"></div><p id="pairnote" class="fig-note"></p>
+<details id="evidence"><summary>核对 14 项观测值与年份</summary><div class="scroll" id="observed"></div></details></figure>
+<p>若把高铁公里数除以陆地面积，中国每万平方公里约有 51 公里，德国约有 47 公里。若改按人口计，每百万人分别约有 34 和 20 公里。两个比值都小于两国总里程约 29 倍的差别。究竟要除以什么，取决于我们关心铺设的密度、人均拥有量，还是网络的总长度 <span class="cite">（<a href="#r11">UIC</a>，<a href="#r12">世界银行，WDI</a>）</span>。</p>
+<p>速度也不能替代稳定性。十次测速里，即使四次完全失败，其余六次都达到 200 Mbps，十次的中位数仍为 200 Mbps。铁路养护也有类似的识别问题。德铁报告 2025 年长途列车运营准点率为 60.1%。世界银行对中国高铁的研究记录了夜间检修安排。一个是运营结果，一个是作业安排。要比较维修成效，还需同口径的故障、限速、封锁时间和列车运行里程 <span class="cite">（<a href="#r13">DB，2025</a>，<a href="#r14">世界银行，2019</a>）</span>。</p>
+<h3>5.2　中国、美国、日本与韩国</h3>
+<p>美国在数字性能上超过中国。若只看这一项，日本低于韩国，高于德国。把各项合起来，日本的成果为 0.724，韩国为 0.843。日本的难度为 0.754，韩国为 0.491。按定义 2，前一对数字使韩国领先，后一对数字使日本领先。基准方案下，日本排第三，韩国排第四。将 λ 调到零，两国次序就会互换。</p>
+<h3>5.3　没有高铁意味着什么</h3>
+<p>印度的服务规模接近中国。加拿大和澳大利亚都有广大的低密度地区，印度尼西亚和菲律宾都要跨海连接岛屿。统一采用高铁里程，航空、公路和渡轮承担的出行就看不见了。图 1 的“略去高铁”可让这些国家在其余四项上重新比较。即使删去高铁，海运指标对内陆国家的适用性依然有限。本文的样本全部有海岸线。</p>
+<h2 id="ranking">6　24 国的排名</h2><p>表 2 按未舍入的得分确定名次。点击表头可按该项排序，点击国名可在图 1 中查看该国。调整后的结果与基准名次并列，便于辨认哪些国家的次序发生了变化。</p>
+<figure class="fig"><figcaption class="fig-cap"><b>表 2</b><b>基础设施成果与难度</b><span id="scheme" class="tag"></span></figcaption>
+<div class="row"><div class="controls"><select id="scenario" aria-label="排名方案"></select><a href="#tune">调整权重</a></div><button class="btn" id="download">下载当前数据 CSV</button></div>
+<div class="scroll" id="ranks"></div><p class="fig-note" id="weights"></p></figure>
+<h2 id="audit">7　中国第一的条件</h2>
+<h3>7.1　有限次的检验</h3>
+<p>五项权重各从 5% 到 40%，每次递增 5 个百分点，合计为 100%。列出前四项，令第五项等于剩余份额，删去越界的组合，便有 2,226 种。难度权重从 0 到 50%，也以 5 个百分点为间隔。一共有 2,226 × 11 = 24,486 次比较。高铁下限取 0.05。</p>
+<figure class="fig"><figcaption class="fig-cap"><b>图 4</b><b>哪些组合改变了第一名</b><span class="tag">独立检验</span></figcaption><p class="fig-note">每列上方为难度权重，下方为中国未单独居首的次数。点击任一列查看结果。</p><div id="grid"></div><div id="report"></div><div id="cases"></div><button class="btn ghost" id="again">重新穷举</button></figure>
+<p>在 24,469 种组合中，中国居首。其余 17 种均由韩国居首。取五项权重为 25%、40%、25%、5%、5%，λ = 0，韩国得 88.940 分，中国得 88.903 分。若只保留一位小数，二者都显示为 88.9。这里的 99.93% 是所列组合中中国居首的比例。改变步长或限制范围，比例也会改变。它没有给出中国全球第一的概率。</p>
+<h3>7.2　网格之间会发生什么</h3>
+<p>令 c 表示中国，k 表示任一其他样本国。记 aⱼ = ln(X<sub>cj</sub>/X<sub>kj</sub>)，d = ln(D<sub>c</sub>/D<sub>k</sub>)。由定义 2，取两国得分之比的对数，公因子 100 抵消，幂指数成为各对数项的系数。</p>
+<div class="eq">ln(S<sub>c</sub>/S<sub>k</sub>) = (1 − λ) ∑ⱼ wⱼ aⱼ + λd。</div>
+<div class="thm thm-thm"><div class="thm-h">定理 2　连续权重范围内的首位条件</div><p>沿用本样本的原始数据、换算规则和基准高铁下限。令每项权重在 [0.05, 0.40] 内连续变化且总和为 1。在定义 2 的范围内，中国对所有这样的权重都单独居首，当且仅当 λ &gt; λ*。临界值 λ* 约为 0.038239。</p></div>
+<details class="proof" open><summary>证明与逐国核算</summary>
+<p>对每个 k，按从小到大排列五个 aⱼ，记为 b₁,…,b₅，权重随之重排为 v₁,…,v₅。令 Vᵢ 为前 i 项权重和。由于每项至多 0.40，余下每项至少 0.05，Vᵢ ≤ min{0.40i, 1 − 0.05(5 − i)}。取 v = (0.40,0.40,0.10,0.05,0.05)，前四个部分和依次为 0.40、0.80、0.90、0.95，同时达到上界。</p>
+<p>将 vᵢ = Vᵢ − Vᵢ₋₁ 代入，V₀ = 0，V₅ = 1。按 Vᵢ 合并相邻两项，</p>
+<div class="eq">∑ᵢ vᵢbᵢ = b₅ − ∑<sub>i=1</sub><sup>4</sup> Vᵢ(bᵢ₊₁ − bᵢ)。</div>
+<p>每一差值均非负，故上面同时达到上界的权重使加权和最小。记该最小值为 m。由于 1 − λ 为正，最小对数分差为 (1 − λ)m + λd。下表按各国原始数据分别计算。</p>
+<div class="scroll" id="bounds"></div>
+<p>对韩国以外的 22 国，m 和 d 均为正，因此最小分差为正。对韩国，m ≈ −0.023180，d ≈ 0.583001。此时最小分差为正等价于 λ(d − m) &gt; −m。因 d − m &gt; 0，临界值为 λ* = −m/(d − m)。在临界值处，按表 1 顺序取 (0.40,0.40,0.10,0.05,0.05)，两国并列。低于临界值，同一组权重使韩国领先。∎</p></details>
+<p>引入难度所起的作用由此可以看清。在基准五项权重下，即使 λ 为零，中国也排第一。要让这个结论在上述整个权重范围内都成立，才需要给难度一定的权重。</p>
+<h2 id="end">8　结论</h2>
+<p>回到开头的车站。一个国家可以有最长的铁路、最大的港口吞吐量，同时仍有相当一部分居民要花两个小时才能到站。前两项在本文的数据里留下了记录，最后一项没有。本文能支持的判断是，在这 24 个国家中，按上述办法合并网络规模、服务表现与建设条件，中国居首。</p>
+<p>对这一结论最有用的进一步检验，是找出那些住得离车站远、上网经常中断、收发包裹要等很久的人。若这三种不便恰好集中在同一批居民身上，全国总量越大，我们越有理由单独报告他们的经历。</p>
+<h2 id="data">附录　数据与复算</h2>
+<p>本文沿用 2026 年 9 月工作簿的 24 国样本，按人口、地域和经济发展差异选例。样本未经随机抽取。数据按国家代码匹配，世界银行序列在 2021—2025 年中取各国最后一个非空值。LPI 按接口年份 2022 标记，对应 2023 年报告。海运连通性沿用 2021 年序列。高铁里程按原表的 UIC 口径，零公里表示该表未计入运营里程。</p>
+<p>人口同时进入服务规模和难度，通电、上网也分别计入比例与人数。两处重复会影响排序。人口多有时还会降低人均铺设成本，本文没有假设建设成本随人口指数增长。比较成本效率还需要投资、维护和使用寿命数据。</p>
+<p>网页内嵌原始记录。图 1 和表 2 在浏览器中重新计算，图 4 独立采用基准下限。下载文件附有各国观测值、年份、分项、权重、得分与基准名次。<span id="check"></span></p>
+<section class="refs"><h2 id="refs">参考文献与数据来源</h2><ol class="refs-list">
+<li id="r1">[1]　<a href="https://www.nra.gov.cn/xwzx/xwxx/xwlb/202601/t20260109_350399.shtml" rel="noopener" target="_blank">国家铁路局（2026）．铁肩担重任 巨龙跃神州——铁路行业发展述评。</a></li>
+<li id="r2">[2]　<a href="https://doi.org/10.2307/1912718" rel="noopener" target="_blank">Sen, A. (1976). Poverty: An Ordinal Approach to Measurement. Econometrica, 44, 219–231.</a></li>
+<li id="r3">[3]　<a href="https://doi.org/10.2307/1913475" rel="noopener" target="_blank">Foster, J., J. Greer & E. Thorbecke (1984). A Class of Decomposable Poverty Measures. Econometrica, 52, 761–766.</a></li>
+<li id="r4">[4]　<a href="https://doi.org/10.1016/j.jpubeco.2010.11.006" rel="noopener" target="_blank">Alkire, S. & J. Foster (2011). Counting and Multidimensional Poverty Measurement. Journal of Public Economics, 95, 476–487.</a></li>
+<li id="r5">[5]　<a href="https://worldbank.github.io/sdg-metadata/metadata/en/9-1-1/" rel="noopener" target="_blank">World Bank. Rural Access Index, SDG 9.1.1.</a></li>
+<li id="r6">[6]　<a href="https://lpi.worldbank.org/sites/default/files/2023-04/LPI_2023_report_with_layout.pdf" rel="noopener" target="_blank">World Bank (2023). Connecting to Compete. Logistics Performance Index.</a></li>
+<li id="r7">[7]　<a href="https://hdr.undp.org/data-center/human-development-index" rel="noopener" target="_blank">UNDP. Human Development Index.</a></li>
+<li id="r8">[8]　<a href="https://dpuga.economics.utoronto.ca/data/rugged/" rel="noopener" target="_blank">Nunn, N. & D. Puga (2012). Ruggedness: The Blessing of Bad Geography in Africa. Review of Economics and Statistics, 94, 20–36.</a></li>
+<li id="r9">[9]　<a href="https://weltrisikobericht.de/download/4644/" rel="noopener" target="_blank">Bündnis Entwicklung Hilft & IFHV (2025). WorldRiskReport. Exposure.</a></li>
+<li id="r10">[10]　<a href="https://learn.meltwater.com/rs/814-WJU-189/images/2026_Kepios_Digital_Global_Overview_Report.pdf" rel="noopener" target="_blank">Kepios & DataReportal. Digital 2026 Global Overview Report. Ookla, pp. 86, 91.</a></li>
+<li id="r11">[11]　<a href="https://uic.org/com/enews/article/publication-of-the-uic-high-speed-rail-atlas-2025-edition" rel="noopener" target="_blank">UIC. High-Speed Rail Atlas, 2025 edition.</a></li>
+<li id="r12">[12]　<a href="https://databank.worldbank.org/source/world-development-indicators" rel="noopener" target="_blank">World Bank. World Development Indicators.</a></li>
+<li id="r13">[13]　<a href="https://ibir.deutschebahn.com/2025/en/punctuality/" rel="noopener" target="_blank">Deutsche Bahn (2025). Annual Report. Punctuality.</a></li>
+<li id="r14">[14]　<a href="https://documents1.worldbank.org/curated/en/933411559841476316/pdf/China-High-Speed-Rail-Development.pdf" rel="noopener" target="_blank">World Bank (2019). China’s High-Speed Rail Development.</a></li>
+</ol></section></main><footer class="foot">大国的基础设施如何比较 · 工作论文 v1.0　<a href="#top">回到页首</a></footer>
+<script>
+const raw=[["CHN","中国","超大人口/大陆型",1406585000,2025,9388210,2023,91.6,2025,47.1933952081567,2024,100,2024,4,2022,3.7,2022,171.1774765271,2021,299703800,2024,1.878,214.34,164.94,48000,64.59,90.61806441649787],["USA","美国","超大经济体/大陆型",341784857,2025,9147420,2023,94.69380188,2024,38.8571729185246,2024,100,2024,3.9,2022,3.8,2022,102.6129324202,2021,59707490,2024,1.073,285.59,154.48,735,39.59,76.13942088147307],["JPN","日本","高收入/山地岛国",123366734,2025,364569.27,2023,85.54153081,2024,38.6312383711286,2023,100,2024,4.2,2022,4,2022,69.663527743,2021,21886683,2024,2.132,214.9,60.37,3147,43.67,73.38041176937756],["KOR","韩国","高收入/高密度",51684564,2025,97600,2023,97.89563777,2024,47.8014965507867,2024,100,2024,4.1,2022,3.8,2022,111.2528687777,2021,31850924,2024,1.96,233.15,224.54,874,9.96,70.37500980438554],["ESP","西班牙","高收入/中等国土",49355143,2025,499697.4,2023,95.7574516,2024,39.2337541858756,2024,100,2024,3.8,2022,4.2,2022,90.4670153624,2021,18114517,2024,1.689,240.84,70.47,3993,7.77,64.16798317462472],["FRA","法国","高收入/中等国土",68720337,2025,538950,2023,88.65381638,2024,48.9251978969333,2024,100,2024,3.8,2022,4.1,2022,74.288607133,2021,5371045,2024,1.098,307.96,130.64,2760,2.7,58.92097907729791],["SAU","沙特阿拉伯","大国/荒漠",36973555,2025,2149690,2023,100,2024,44.0705800179885,2024,100,2024,3.6,2022,3.6,2022,69.4548803031,2021,8029571,2024,0.914,126.35,194.49,449,5.25,58.383773787464364],["TUR","土耳其","跨区域/山地",85878556,2025,769630,2023,89.77024003,2025,23.4317347919186,2024,100,2024,3.4,2022,3.6,2022,61.4981173947,2021,13507070,2024,2.62,56.17,68.19,1232,8.9,57.05408947596426],["VNM","越南","东南亚/狭长山地",101598527,2025,313429,2023,84.15,2024,23.711259212336,2024,100,2024,3.2,2022,3.3,2022,77.4735324778,2021,24423183,2024,2.054,261.8,152.17,0,26.73,54.905518114936],["CAN","加拿大","超大国土/低密度",41651653,2025,8788700,2023,94.353302,2024,42.5238215177079,2024,100,2024,4.3,2022,4.1,2022,48.8423676104,2021,6394038,2024,0.775,235.44,86.23,0,25.89,50.80970820526963],["DEU","德国","高收入/高密度",83491249,2025,349430,2023,93.49999579,2024,45.6069242965787,2024,100,2024,4.3,2022,4.1,2022,85.07903368,2021,13294081,2024,0.597,98.33,70.54,1631,1.99,49.49481935298052],["GBR","英国","高收入/岛国",69487000,2025,241930,2023,95.4720993,2024,42.1648283773461,2024,100,2024,3.7,2022,3.7,2022,89.9953859418,2021,9621469,2024,0.568,143.83,68.55,138,2.58,48.87877167195885],["IDN","印度尼西亚","超大人口/群岛国",285721236,2025,1892555.47,2023,72.78075544,2024,4.92196685438436,2024,99.9,2024,2.9,2022,3.3,2022,32.7069226225,2021,14709550,2024,0.967,39.88,45.01,142,39.89,48.6320465507422],["MEX","墨西哥","大国/新兴经济体",131946900,2025,1943950,2023,83.12233799,2024,21.7367225364543,2024,99.8,2024,2.8,2022,3.5,2022,47.2803765363,2021,9284170,2024,1.732,90.59,45.21,0,50.08,48.2868767262206],["THA","泰国","东南亚/中等收入",71619863,2025,510890,2023,90.86718789,2024,14.8870491187484,2024,100,2024,3.7,2022,3.5,2022,68.9471968408,2021,11432626,2024,1.051,262.42,124.33,0,14.32,47.669645233939725],["PHL","菲律宾","东南亚/群岛国",116786962,2025,298170,2023,67.26300914,2024,7.13893301204977,2024,94.8,2024,3.2,2022,3.9,2022,25.5414998811,2021,9216842,2024,2.028,105.17,59.64,0,39.99,44.452426785957606],["IND","印度","超大人口/大陆型",1463865525,2025,2973190,2023,70,2025,3.15046250037677,2024,99.9,2024,3.2,2022,3.6,2022,58.8891957075,2021,23898000,2024,1.013,59.07,131.77,0,35.99,43.53093055666852],["RUS","俄罗斯","超大国土/低密度",143513328,2025,16376870,2023,94.36495368,2024,27.1333512124875,2024,100,2024,2.7,2022,2.9,2022,31.655448741,2021,5187096,2024,0.94,90.38,37.42,0,28.35,43.40330117937385],["AUS","澳大利亚","大陆型/低密度",27614411,2025,7692020,2023,96.13140106,2024,36.4788276060473,2024,100,2024,4.1,2022,3.6,2022,35.7426324651,2021,9579396,2024,0.143,95.29,122.2,0,31.21,41.843644468382024],["BRA","巴西","大国/新兴经济体",212812405,2025,8358140,2023,84.46347227,2024,24.079199344422,2024,99.8,2024,3.2,2022,3.5,2022,39.7428613638,2021,13893906,2024,0.24,206.35,239.43,0,6.37,40.98710074525186],["NLD","荷兰","高收入/小国",18087633,2025,33670,2023,97.00679779,2024,42.9782483069868,2024,100,2024,4.2,2022,4,2022,90.7426763023,2021,14517179,2024,0.037,211.33,163.09,90,2.2,40.73795917876038],["ZAF","南非","非洲中高收入",64747319,2025,1213090,2023,78.35759735,2024,5.34791194620067,2024,90.2,2024,3.6,2022,3.8,2022,39.0636958837,2021,4303682,2024,1.761,48.26,66.15,0,3.13,34.385533132725165],["SGP","新加坡","城市国家",6111175,2025,718,2023,94.37757178,2024,27.813655026664,2024,100,2024,4.6,2022,4.3,2022,110.6756480462,2021,41124100,2024,0.016,394.3,164.75,0,0.15,23.274381824224317],["NGA","尼日利亚","非洲超大人口",237527782,2025,910770,2023,41.21139908,2024,0.0787379280608494,2024,62.5,2024,2.4,2022,3.1,2022,20.7664411287,2021,1566109,2023,0.312,28.9,44.96,0,1.32,18.634273073373194]];
+
+const $=id=>document.getElementById(id),names=['普惠覆盖','数字性能','物流','高速铁路','服务规模'],fields=['人口（人）','陆地面积（km²）','上网人口（%）','固定宽带（户/百人）','通电人口（%）','LPI 设施','LPI 准时性','班轮连通性','港口吞吐（TEU）','地形起伏','固定下载（Mbps）','移动下载（Mbps）','高铁（km）','灾害暴露'],cols=[3,5,7,9,11,13,15,17,19,21,22,23,24,25],years=(r,i)=>i<9?r[cols[i]+1]:i===9?'静态':2025;
+const clamp=x=>Math.max(.001,Math.min(1,x)),L=(v,b)=>clamp(Math.log1p(v)/Math.log1p(b)),mean=(...a)=>a.reduce((s,x)=>s*x,1)**(1/a.length),fmt=(x,n=2)=>x.toFixed(n),dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);
+const base=raw.map((r,id)=>{
+let n=r[3],e=r[11]/100,i=r[7]/100;
+return {id,name:r[1],x:[mean(clamp(e),clamp(i),clamp(r[9]/50)),mean(clamp(r[22]/250),clamp(r[23]/200)),mean(clamp(r[13]/5),clamp(r[15]/5),clamp(r[17]/180),L(r[19],3e8)),.05+.95*Math.log1p(r[24])/Math.log1p(48000),mean(L(n*e,15e8),L(n*i,15e8))],d:mean(L(n,15e8),L(r[5],171e5),clamp(r[21]/3),clamp(r[25]/65))}
+});
+let opts=base.map(q=>'<option value="'+q.id+'">'+q.name+'</option>').join('');
+for(let id of ['one','two','focus'])$(id).innerHTML=opts;
+$('two').value=10;
+const plans=[['基准',[25,20,25,15,15],100],['不计难度',[25,20,25,15,15],0],['五项等权',[20,20,20,20,20],100],['略去高铁',[25,20,25,0,15],100],['韩国领先',[25,40,25,5,5],0],['临界检验',[40,40,10,5,5],11]];
+let u,w,f,l,all,sorted,sort=2,dir=-1,angle=-.59,flat=false;
+$('scenes').innerHTML=plans.map((p,i)=>'<button class="chip" onclick="preset('+i+')">'+p[0]+'</button>').join('');
+$('scenario').innerHTML=plans.map((p,i)=>'<option value="'+i+'">'+p[0]+'</option>').join('')+'<option value="-1" disabled>自定义</option>';
+$('scenario').onchange=e=>preset(+e.target.value);
+$('sliders').innerHTML=[...names,'高铁下限'].map((n,i)=>'<label class="sl"><span class="sl-top">'+n+'<b id="v'+i+'"></b></span><input type="range" id="s'+i+'" min="'+(i===5?1:0)+'" max="'+(i===5?100:60)+'"></label>').join('');
+function track(t){t.style.setProperty('--p',(t.value-t.min)/(t.max-t.min)*100+'%')}
+function preset(i){let p=plans[i];p[1].forEach((n,j)=>$('s'+j).value=n);$('s5').value=5;$('lambda').value=p[2];sort=2;dir=-1;compute()}
+function compute(){
+u=names.map((_,i)=>+$('s'+i).value);let sum=u.reduce((a,b)=>a+b);if(!sum){$('s0').value=u[0]=sum=1}
+w=u.map(x=>x/sum);f=$('s5').value/100;l=$('lambda').value/300;
+document.querySelectorAll('input[type=range]').forEach(track);
+w.forEach((x,i)=>$('v'+i).textContent=u[i]+' ('+fmt(100*x,1)+'%)');$('v5').textContent=fmt(f);$('lambdaLabel').textContent=fmt(l*100,2)+'%';
+let p=plans.findIndex(q=>q[2]==$('lambda').value&&String(q[1])===String(u)&&f===.05);
+$('scheme').textContent=plans[p]?.[0]||'自定义';$('scenario').value=p;
+Array.from($('scenes').children).forEach((b,i)=>b.setAttribute('aria-pressed',i===p));
+all=base.map(q=>{let x=q.x.slice();x[3]=f+(1-f)*(x[3]-.05)/.95;let a=Math.exp(dot(w,x.map(Math.log)));return {...q,x,a,s:100*a**(1-l)*q.d**l}});
+sorted=all.slice().sort((a,b)=>b.s-a.s);sorted.forEach((t,i)=>t.rank=i&&t.s===sorted[i-1].s?sorted[i-1].rank:i+1);
+$('weights').textContent='五项权重依次为 '+w.map(x=>fmt(x*100,2)+'%').join('、')+'。难度权重 '+fmt(l*100,2)+'%，高铁下限 '+fmt(f)+'。';
+refresh();pair()}
+function color(r){return r.rank<=6?'var(--pos)':r.rank<=12?'var(--c-AT)':r.rank<=18?'var(--c-DL)':'var(--c-HY)'}
+$('key').innerHTML=['1–6 名','7–12 名','13–18 名','19–24 名'].map((t,i)=>'<span><i class="dot" style="--c:'+color({rank:6*i+1})+'"></i>'+t+'</span>').join('');
+function select(id){$('focus').value=id;refresh()}
+function refresh(){
+let r=all[$('focus').value];$('score').textContent=fmt(r.s);$('place').textContent='第 '+r.rank+' 名 / 24 国';
+$('selection').textContent=r.name+'　A '+fmt(r.a,3)+'　D '+fmt(r.d,3)+'　得分 '+fmt(r.s,3);
+$('leaders').innerHTML=sorted.slice(0,6).map(q=>'<button class="r3-bar" aria-pressed="'+(q===r)+'" onclick="select('+q.id+')"><span class="nm">'+q.rank+'　'+q.name+'</span><span class="tr"><i style="--w:'+q.s+'%;--c:'+color(q)+'"></i></span><span class="pc">'+fmt(q.s)+'</span></button>').join('');draw();table()}
+$('focus').onchange=refresh;$('lambda').oninput=compute;$('sliders').oninput=compute;
+$('reset').onclick=()=>{$('focus').value=0;angle=-.59;preset(0)};
+let plot=$('plot'),svg=plot.querySelector('svg'),tip=$('tip');
+const line=(p,q,c='var(--grid)',size=1,more='')=>'<line x1="'+p[0]+'" y1="'+p[1]+'" x2="'+q[0]+'" y2="'+q[1]+'" stroke="'+c+'" stroke-width="'+size+'" '+more+'/>',txt=(p,t,c='var(--muted)',a='middle',sz=12,more='')=>'<text x="'+p[0]+'" y="'+p[1]+'" text-anchor="'+a+'" fill="'+c+'" font-size="'+sz+'" '+more+'>'+t+'</text>';
+function draw(){
+let W=plot.clientWidth,H=plot.clientHeight;if(!W||!all)return;
+let small=W<490,cs=Math.cos(angle),sn=Math.sin(angle),k=(W-80)/1.45,depth=(H-90)*.28,high=(H-90)*.59;
+let P=(x,y,z=0)=>flat?[46+x*(W-74),H-43-y*(H-72)]:[W/2+k*((x-.5)*cs-(y-.5)*sn),H*.68+depth*((x-.5)*sn+(y-.5)*cs)-z*high];
+let s='',plus=([x,y],a,b)=>[x+a,y+b],ink='var(--ink2)';
+for(let i=0;i<=5;i++){let t=i/5;s+=line(P(t,0),P(t,1))+line(P(0,t),P(1,t));
+if(flat){s+=txt(plus(P(t,0),0,17),fmt(t,1))+txt(plus(P(0,t),-8,4),fmt(t,1),undefined,'end')}
+else{let a=sn<0?0:1,b=cs>0?1:0;
+if(i>0&&i<5&&(!small||i%2===0))s+=txt(plus(P(t,b),-Math.sign(cs)*8,18),fmt(t,1))+txt(plus(P(a,t),Math.sign(sn)*12,15),fmt(t,1));
+let corner=z=>P(cs>0?0:1,sn>0?1:0,z);
+s+=line(corner(t),P(cs>0?1:0,sn>0?1:0,t),'var(--grid)',1,'stroke-dasharray="3 5"')+txt(plus(corner(t),-8,4),i*20,undefined,'end')
+}}
+if(flat){s+=txt([W/2,H-4],'成果 A',ink)+txt([10,15],'难度 D',ink,'start');
+for(let score of [.2,.4,.6,.8]){let pts=[];for(let i=1;i<=120;i++){let y=i/120,x=(score/y**l)**(1/(1-l));if(x<=1)pts.push(P(x,y))}if(pts.length)s+='<polyline points="'+pts.join(' ')+'" fill="none" stroke="var(--axis)" stroke-dasharray="5 4"/>'+txt(plus(pts.at(-1),0,-7),score*100+'分')}}
+else{
+let b=cs>0?1:0,a=sn<0?0:1,C=z=>P(cs>0?0:1,sn>0?1:0,z);
+s+=line(C(0),C(1),'var(--axis)')+txt(plus(C(1),0,-13),'得分 S',ink)+txt(plus(P(.5,b),0,38),'成果 A',ink)+txt(plus(P(a,.5),0,36),'难度 D',ink);
+}
+let labels=[],pts=all.map(r=>({...r,p:P(r.a,r.d,r.s/100),o:P(r.a,r.d)})),chosen=+$('focus').value;
+for(let r of pts){let on=r.id===chosen;if(!flat)s+=line(r.o,r.p,color(r),on?3:1.6,'opacity=".55"')+'<ellipse cx="'+r.o[0]+'" cy="'+r.o[1]+'" rx="4" ry="2" fill="'+color(r)+'" opacity=".5"/>'}
+for(let r of pts.slice().reverse().sort((a,b)=>(a.id===chosen)-(b.id===chosen))){let [x,y]=r.p,on=r.id===chosen;
+s+='<g tabindex="0" role="button" data-c="'+r.id+'" aria-label="'+r.name+' '+fmt(r.s)+' 分"><circle cx="'+x+'" cy="'+y+'" r="'+(on?10:small?5.6:7.6)+'" fill="'+color(r)+'" stroke="var(--panel)" stroke-width="1.6"/>'+(on?'<circle cx="'+x+'" cy="'+y+'" r="14" fill="none" stroke="var(--ink)" stroke-width="1.5"/>':'')+'<circle cx="'+x+'" cy="'+y+'" r="12" fill="transparent"/></g>'}
+for(let r of pts.sort((a,b)=>(b.id===chosen)-(a.id===chosen)||a.rank-b.rank)){
+let [x,y]=r.p,on=r.id===chosen,len=r.name.length*(on?15:13)+6;if(small&&!on&&r.rank>6&&![10,16,22].includes(r.id))continue;
+for(let [dx,dy] of [[0,-21],[len/2+13,0],[-len/2-13,0],[0,21],[len/2+13,-18],[-len/2-13,-18],[0,-36]]){
+let X=x+dx,Y=y+dy;if(X<len/2||X>W-len/2||Y<9||Y>H-10||labels.some(([a,b,c])=>Math.abs(X-a)<(len+c)/2&&Math.abs(Y-b)<17)||pts.some(q=>q!==r&&Math.abs(X-q.p[0])<len/2+8&&Math.abs(Y-q.p[1])<15))continue;
+labels.push([X,Y,len]);s+=txt([X,Y+5],r.name,on?'var(--ink)':ink,'middle',on?15:small?12:13,'paint-order="stroke" stroke="var(--panel)" stroke-width="3" font-weight="'+(on?700:500)+'"');break}}
+svg.innerHTML=s}
+let drag=null;
+svg.onpointerdown=e=>{drag=[e.clientX,angle,e.target.closest('g')?.dataset.c,e.clientY];svg.setPointerCapture(e.pointerId)};
+svg.onpointermove=e=>{if(drag){if(!flat){angle=drag[1]+(e.clientX-drag[0])*.009;draw()}tip.classList.remove('on');return}
+let r=all[e.target.closest('g')?.dataset.c];tip.classList.toggle('on',!!r);if(r){tip.textContent=r.name+' · '+fmt(r.s)+' 分 · 第 '+r.rank+' 名';let b=plot.getBoundingClientRect();tip.style.left=Math.max(0,Math.min(b.width-186,e.clientX-b.left+9))+'px';tip.style.top=Math.max(0,e.clientY-b.top-44)+'px'}};
+svg.onpointerleave=()=>tip.classList.remove('on');svg.onpointercancel=()=>drag=null;
+svg.onpointerup=e=>{if(drag&&drag[2]&&Math.hypot(e.clientX-drag[0],e.clientY-drag[3])<6)select(drag[2]);drag=null;tip.classList.remove('on')};
+svg.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(e.target.dataset.c)}};
+function view(v){flat=v;Array.from($('views').children).forEach((b,i)=>b.setAttribute('aria-pressed',!!i===v));$('hint').textContent=v?'虚线为等分线 · 点选国家查看读数':'左右拖动旋转 · 点选国家查看读数';draw()}
+$('views').children[0].onclick=()=>view(false);$('views').children[1].onclick=()=>view(true);$('orient').onclick=()=>{angle=-.59;view(false)};
+new ResizeObserver(draw).observe(plot);
+
+function tab(h,rows){return '<table class="tbl"><thead><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(a=>'<tr>'+a.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+const headers=['名次','国家','得分','基准名次','成果 A','难度 D',...names],row=r=>[r.rank,r.name,r.s,r.id+1,r.a,r.d,...r.x];
+function order(i){dir=sort===i?-dir:i<2||i===3?1:-1;sort=i;table()}
+function table(){
+let list=all.slice().sort((a,b)=>dir*(sort===1?a.name.localeCompare(b.name,'zh'):row(a)[sort]-row(b)[sort]));
+$('ranks').innerHTML=tab(headers.map((t,i)=>'<button onclick="order('+i+')">'+t+(sort===i?dir>0?' ▴':' ▾':'')+'</button>'),list.map(r=>row(r).map((x,i)=>i===1?'<button onclick="select('+r.id+');location.hash=\'top\'">'+x+'</button>':i===2||i>3?fmt(x,3):x)));
+Array.from($('ranks').querySelectorAll('tbody tr')).forEach((tr,i)=>{tr.style.setProperty('--w',list[i].s+'%');tr.classList.toggle('sel',list[i].id==$('focus').value)})}
+$('download').onclick=()=>{let csv=[[...headers,'ISO3',...names.map(x=>x+'权重'),'λ','高铁下限',...fields.flatMap(x=>[x,x+'年份'])],...sorted.map(r=>[...row(r),raw[r.id][0],...w,l,f,...cols.flatMap((k,i)=>[raw[r.id][k],years(raw[r.id],i)])])].map(a=>a.join(',')).join('\r\n');
+let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}));a.download='TCIDI-24.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+function bar(t,a,b){return '<div class="comp"><span>'+t+'</span><b>'+fmt(a,3)+'</b><div class="track"><i style="width:'+100*a+'%;background:var(--pos)"></i><i style="width:'+100*b+'%;background:var(--c-AT)"></i></div><b>'+fmt(b,3)+'</b></div>'}
+function pair(){let a=all[$('one').value],b=all[$('two').value];$('bars').innerHTML=[...names,'成果 A','难度 D'].map((n,i)=>bar(n,[...a.x,a.a,a.d][i],[...b.x,b.a,b.d][i])).join('');
+$('pairnote').textContent=a.name+' '+fmt(a.s,3)+' 分，'+b.name+' '+fmt(b.s,3)+' 分。两国相差 '+fmt(Math.abs(a.s-b.s),3)+' 分。上条为甲国，下条为乙国。';
+$('observed').innerHTML=tab(['变量',a.name,b.name],fields.map((n,i)=>[n,...[a,b].map(q=>{let r=raw[q.id];return r[cols[i]].toLocaleString('zh-CN',{maximumFractionDigits:4})+' ('+years(r,i)+')'})]))}
+$('one').onchange=$('two').onchange=pair;['cnkr','cnus','cnde'].forEach((x,i)=>$(x).onclick=()=>{$('one').value=0;$('two').value=[3,1,10][i];pair()});
+function transfer(){let p=$('pop').value/100,q=1-p,t=$('move').value/100*.6*p*q,a=.8-t/p,b=.2+t/q;track($('pop'));track($('move'));$('pp').textContent=$('pop').value+'%';$('tt').textContent=$('move').value+'%';$('transfer').innerHTML='<small>蓝色为转移前，绿色为转移后</small>'+bar('甲地缺口',.8,a)+bar('乙地缺口',.2,b)+bar('平方缺口 P',.64*p+.04*q,p*a*a+q*b*b);$('result').textContent='平均缺口为 '+fmt(.8*p+.2*q,3)+'，转移后兑现程度 x 为 '+fmt(1-p*a*a-q*b*b,3)+'。'}
+$('pop').oninput=$('move').oninput=transfer;transfer();
+let bins;
+function audit(){
+bins=Array.from({length:11},()=>[]);let count=0;
+let logs=base.map(q=>q.x.map((v,j)=>Math.log(v/base[0].x[j]))),ds=base.map(q=>Math.log(q.d/base[0].d));
+for(let a=1;a<=8;a++)for(let b=1;b<=8;b++)for(let c=1;c<=8;c++)for(let d=1;d<=8;d++){let e=20-a-b-c-d;if(e<1||e>8)continue;
+let v=[a,b,c,d,e],diff=logs.map(x=>dot(v,x)/20);for(let i=0;i<=10;i++){count++;if(diff.some((x,k)=>k&&(20-i)*x+i*ds[k]>=0))bins[i].push(v.map(x=>5*x))}}
+$('grid').innerHTML=bins.map((bin,i)=>'<button onclick="sample('+i+')">'+i*5+'%<b>'+bin.length+'</b></button>').join('');
+$('again').textContent='重新穷举 '+count.toLocaleString('en')+' 次';sample(0);
+$('bounds').innerHTML=tab(['比较国','最小值 m','难度对数差 d'],base.slice(1).map((q,i)=>[q.name,fmt(dot(logs[i+1].map(x=>-x).sort((a,b)=>a-b),[.4,.4,.1,.05,.05]),6),fmt(-ds[i+1],6)]))}
+function sample(i){Array.from($('grid').children).forEach((b,k)=>b.setAttribute('aria-pressed',i===k));$('report').textContent='λ = '+i*5+'% 时，中国在 '+(2226-bins[i].length)+' 组中单独居首。'+(bins[i].length?'点击下列权重组合，在图 1 中复算。':'');$('cases').innerHTML=bins[i].map((v,j)=>'<button onclick="loadCase('+i+','+j+')">'+v.join('%　')+'%　载入</button>').join('')}
+function loadCase(i,j){bins[i][j].forEach((v,k)=>$('s'+k).value=v);$('lambda').value=i*15;$('s5').value=5;$('focus').value=0;compute();location.hash='top'}
+$('again').onclick=audit;
+document.querySelectorAll('.stack td').forEach(c=>c.dataset.l=c.closest('table').rows[0].cells[c.cellIndex].textContent);
+document.querySelector('a[href="#tune"]').onclick=()=>{$('tune').open=true};
+let links=Array.from(document.querySelectorAll('.toc a'));function mark(){let cur=links.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<110).pop();links.forEach(a=>a.classList.toggle('on',cur===a))}
+window.addEventListener('scroll',mark,{passive:true});mark();preset(0);audit();
+$('check').textContent=all.every(q=>Math.abs(q.s-raw[q.id][26])<1e-9&&q.rank===q.id+1)?'基准得分与原工作簿逐国核对通过，24 国名次相同。':'基准结果与原表存在差异。';
+</script></body></html>
