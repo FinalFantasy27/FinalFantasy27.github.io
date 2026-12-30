@@ -4,8 +4,10 @@ title: '<img src="/assets/img/quine-bond-icon.svg" alt="Games" title="Games" wid
 permalink: /games/
 nav: true
 nav_order: 8
-description: Interactive games and projects.
 ---
+
+<h1 class="games-page-title">Games</h1>
+<p class="games-page-intro">Interactive games and projects.</p>
 
 <div class="games-list">
   <article class="game-entry">
@@ -48,10 +50,21 @@ description: Interactive games and projects.
     </h2>
     <p class="game-meta">上线日期：2026年10月30日</p>
     <p>用蒯因连线记法制作表情包或颜文字吧！</p>
+    <img src="{{ '/assets/img/blog/quine-kaomoji-examples.png' | relative_url }}" alt="两种使用蒯因连线记法制作的表情和颜文字" class="game-example-image">
   </article>
 </div>
 
 <style>
+  .games-page-title {
+    margin-bottom: 0.2rem;
+  }
+
+  .games-page-intro {
+    margin: 0 0 1.5rem;
+    font-size: 1.2rem;
+    font-weight: 500;
+  }
+
   .games-list {
     display: grid;
     gap: 1.25rem;
@@ -103,5 +116,12 @@ description: Interactive games and projects.
   .game-description p {
     margin: 0.8rem 0 0;
     font-size: 0.9rem;
+  }
+
+  .game-example-image {
+    display: block;
+    width: min(100%, 220px);
+    height: auto;
+    margin-top: 1rem;
   }
 </style>
